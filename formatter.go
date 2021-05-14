@@ -1,0 +1,151 @@
+package sgr
+
+import (
+	"fmt"
+	"io"
+	"os"
+
+	"github.com/mattn/go-isatty"
+)
+
+var (
+	defaultFormatter Formatter
+)
+
+// A Formatter contains information about the capabilities of the output
+// Writer, such as whether or not it supports ANSI escape sequences, and
+// which sequences are available.
+//
+// Methods on this type all support being called with a nil pointer.  This
+// state suppresses all escape sequences, and, in some cases, allows
+// optimizations where strings are passed through directly.
+type Formatter struct{}
+
+// NewFormatter returns a formatter suitable for use with Stdout.
+func NewFormatter() *Formatter {
+	return NewFormatterForFile(os.Stdout)
+}
+
+// NewFormatterNewFormatterForFile returns a formatter suitable for use with
+// the file.
+func NewFormatterForFile(file *os.File) *Formatter {
+	if os.Getenv("TERM") == "dumb" || !isatty.IsTerminal(file.Fd()) {
+		return nil
+	}
+
+	return &defaultFormatter
+}
+
+// NewFormatterForWriter returns a formatter suitable for use with
+// the writer.
+func NewFormatterForWriter(w io.Writer) *Formatter {
+	file, ok := w.(*os.File)
+	if !ok {
+		return nil
+	}
+
+	return NewFormatterForFile(file)
+}
+
+// NewFormatterWithANSI returns a formatter that will always use ANSI escape
+// sequences.  This function exists for testing, and should not be used in
+// normal code.
+func NewFormatterWithANSI() *Formatter {
+	return &defaultFormatter
+}
+
+func (f *Formatter) Boldf(format string, a ...interface{}) interface{} {
+	if f == nil {
+		return fmt.Sprintf(format, a...)
+	}
+
+	return formatter{
+		prefix: sgrBold,
+		format: format,
+		args:   a,
+	}
+}
+
+func (f *Formatter) Dimf(format string, a ...interface{}) interface{} {
+	if f == nil {
+		return fmt.Sprintf(format, a...)
+	}
+
+	return formatter{
+		prefix: sgrDim,
+		format: format,
+		args:   a,
+	}
+}
+
+func (f *Formatter) Redf(format string, a ...interface{}) interface{} {
+	if f == nil {
+		return fmt.Sprintf(format, a...)
+	}
+
+	return formatter{
+		prefix: sgrRedFG,
+		format: format,
+		args:   a,
+	}
+}
+
+func (f *Formatter) Greenf(format string, a ...interface{}) interface{} {
+	if f == nil {
+		return fmt.Sprintf(format, a...)
+	}
+
+	return formatter{
+		prefix: sgrGreenFG,
+		format: format,
+		args:   a,
+	}
+}
+
+func (f *Formatter) Style(style Style, format string, a ...interface{}) interface{} {
+	if f == nil {
+		return fmt.Sprintf(format, a...)
+	}
+
+	return formatter{
+		prefix: []byte(style),
+		format: format,
+		args:   a,
+	}
+}
+
+type formatter struct {
+	prefix []byte
+	format string
+	args   []interface{}
+}
+
+func (s formatter) Format(f fmt.State, v rune) {
+	if len(s.args) == 0 {
+		format(
+			f,
+			v,
+			"sgr",
+			s.prefix,
+			s.format,
+		)
+		return
+	}
+
+	if v != 's' && v != 'v' {
+		// Match the error reporting from the fmt package
+		fmt.Fprintf(f, "%%!%c(format string=%v)", v, s.format)
+		return
+	}
+
+	if _, ok := f.Width(); ok {
+		panic("width specifier not supported")
+	}
+	if _, ok := f.Precision(); ok {
+		panic("precision specifier not supported")
+	}
+
+	f.Write(s.prefix)
+	fmt.Fprintf(f, s.format, s.args...)
+	f.Write(sgrReset)
+}
