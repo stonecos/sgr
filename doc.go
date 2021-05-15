@@ -11,5 +11,5 @@
 // more complicated cases, this will lead to an error.
 //
 // Package sgr will default to no-color when there is doubt about whether or
-// or not the output stream can support ANSI sequences.
+// not the output stream can support ANSI sequences.
 package sgr

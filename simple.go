@@ -2,12 +2,12 @@ package sgr
 
 import "fmt"
 
-var (
-	sgrReset   = []byte{'\x1b', '[', '0', 'm'}
-	sgrBold    = []byte{'\x1b', '[', '1', 'm'}
-	sgrDim     = []byte{'\x1b', '[', '2', 'm'}
-	sgrRedFG   = []byte{'\x1b', '[', '3', '1', 'm'}
-	sgrGreenFG = []byte{'\x1b', '[', '3', '2', 'm'}
+const (
+	sgrReset   = "\x1b[0m"
+	sgrBold    = "\x1b[1m"
+	sgrDim     = "\x1b[2m"
+	sgrRedFG   = "\x1b[31m"
+	sgrGreenFG = "\x1b[32m"
 )
 
 // Bold returns an object which will show the text in bold when printed using
@@ -94,10 +94,12 @@ func (s greenFormatter) Format(f fmt.State, v rune) {
 	)
 }
 
-func format(f fmt.State, v rune, name string, sgr []byte, s string) {
+func format(f fmt.State, v rune, name string, sgr string, s string) {
+	// Check that the verb is supported.  Otherwise, print error message.
 	if v != 's' && v != 'v' {
 		// Match the error reporting from the fmt package
 		fmt.Fprintf(f, "%%!%c(%s string=%v)", v, name, s)
+
 		return
 	}
 
@@ -105,15 +107,13 @@ func format(f fmt.State, v rune, name string, sgr []byte, s string) {
 		s = s[:prec]
 	}
 
-	f.Write(sgr)
 	if width, ok := f.Width(); ok && len(s) < width {
 		if f.Flag('-') {
-			fmt.Fprintf(f, "%-*s", width, s)
+			fmt.Fprintf(f, "%s%-*s%s", sgr, width, s, sgrReset)
 		} else {
-			fmt.Fprintf(f, "%*s", width, s)
+			fmt.Fprintf(f, "%s%*s%s", sgr, width, s, sgrReset)
 		}
 	} else {
-		fmt.Fprintf(f, s)
+		fmt.Fprint(f, sgr, s, sgrReset)
 	}
-	f.Write(sgrReset)
 }

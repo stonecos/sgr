@@ -4,10 +4,12 @@ import (
 	"strings"
 )
 
-type Style []byte
+type Style string
 
 func NewStyle(op StyleOption, ops ...StyleOption) Style {
 	sb := &strings.Builder{}
+
+	// Prefix for the escape sequence
 	sb.WriteString("\x1b[")
 
 	// Apply first option
@@ -18,9 +20,11 @@ func NewStyle(op StyleOption, ops ...StyleOption) Style {
 		sb.WriteByte(';')
 		v(sb)
 	}
+
+	// Suffix to terminate the escape sequence
 	sb.WriteByte('m')
 
-	return (Style)([]byte(sb.String()))
+	return (Style)(sb.String())
 }
 
 type StyleOption func(*strings.Builder)

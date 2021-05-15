@@ -21,3 +21,13 @@ func ExampleFormatter_Boldf() {
 	// "Found 42 items.\n"
 	// "Found \x1b[1m42\x1b[0m items.\n"
 }
+
+func ExampleFormatter_Boldf_badverb() {
+	// Force the use of ANSI escape sequences
+	f := sgr.NewFormatterWithANSI()
+	// Oops.  Wrong verb used.
+	fmt.Printf("Found %d items.\n", f.Boldf("%d", 42))
+
+	// Output:
+	// Found %!d(format string=%d) items.
+}

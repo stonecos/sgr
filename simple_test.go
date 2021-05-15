@@ -39,6 +39,16 @@ func ExampleFormatter_Bold_flags() {
 	// ">\x1b[1mHello\x1b[0m<"
 }
 
+func ExampleFormatter_Bold_badverb() {
+	// Force the use of ANSI escape sequences
+	f := sgr.NewFormatterWithANSI()
+	// Oops.  Wrong verb used.
+	fmt.Printf("Found %d items.\n", f.Bold("42"))
+
+	// Output:
+	// Found %!d(bold string=42) items.
+}
+
 func ExampleStyle() {
 	s := sgr.NewStyle(sgr.Bold(), sgr.FG(sgr.Green), sgr.BG(sgr.Yellow))
 

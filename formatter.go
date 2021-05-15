@@ -9,6 +9,7 @@ import (
 )
 
 var (
+	// Formatter used when ANSI escape sequences are supported.
 	defaultFormatter Formatter
 )
 
@@ -108,14 +109,14 @@ func (f *Formatter) Style(style Style, format string, a ...interface{}) interfac
 	}
 
 	return formatter{
-		prefix: []byte(style),
+		prefix: string(style),
 		format: format,
 		args:   a,
 	}
 }
 
 type formatter struct {
-	prefix []byte
+	prefix string
 	format string
 	args   []interface{}
 }
@@ -129,23 +130,29 @@ func (s formatter) Format(f fmt.State, v rune) {
 			s.prefix,
 			s.format,
 		)
+
 		return
 	}
 
+	// Check that the verb is supported.  Otherwise, print error message.
 	if v != 's' && v != 'v' {
 		// Match the error reporting from the fmt package
 		fmt.Fprintf(f, "%%!%c(format string=%v)", v, s.format)
+
 		return
 	}
 
 	if _, ok := f.Width(); ok {
 		panic("width specifier not supported")
 	}
+
 	if _, ok := f.Precision(); ok {
 		panic("precision specifier not supported")
 	}
 
-	f.Write(s.prefix)
+	// Using Fprint to take advantage of internal optimizations that avoid
+	// converting the string to a byte slice for printing.
+	fmt.Fprint(f, s.prefix)
 	fmt.Fprintf(f, s.format, s.args...)
-	f.Write(sgrReset)
+	fmt.Fprint(f, sgrReset)
 }
