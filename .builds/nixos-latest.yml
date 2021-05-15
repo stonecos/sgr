@@ -1,0 +1,20 @@
+image: nixos/latest
+secrets:
+  - 9853f30c-f288-4c16-bde4-9614105439eb
+tasks:
+  - build: |
+      cd sgr
+      nix-shell --pure --command "go build -v ."
+  - test: |
+      cd sgr
+      nix-shell --pure --command "go test -v ."
+  - coverprofile: |
+      cd sgr
+      nix-env -i go
+      go test -coverprofile=cover.out
+      go tool cover -html=cover.out -o=cover.html
+  - lint: |
+      cd sgr
+      nix-shell --pure --arg enableLint true --command "golangci-lint run --enable-all ." || true
+artifacts:
+  - sgr/cover.html
