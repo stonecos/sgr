@@ -1,0 +1,34 @@
+# Package sgr
+
+[![Go Reference](https://pkg.go.dev/badge/git.sr.ht/~rj/sgr.svg)](https://pkg.go.dev/git.sr.ht/~rj/sgr)
+[![builds.sr.ht status](https://builds.sr.ht/~rj/sgr.svg)](https://builds.sr.ht/~rj/sgr?)
+
+Package sgr provides formatters to write ANSI escape sequences that can format and colorize text.
+
+## Install
+
+The package can be installed from the command line using the [go](https://golang.org/cmd/go/) tool.  There are no dependencies beyond the standard library.  Any version of Go should work.
+
+    go get git.sr.ht/~rj/sgr
+
+## Getting Started
+
+Package documentation and examples are on [Go Reference](https://pkg.go.dev/git.sr.ht/~rj/sgr).
+
+## Contribute
+
+Feedback and PRs welcome.  You can also [submit an issue](https://lists.sr.ht/~rj/sgr).
+
+### Scope
+
+This packages does not aim to support a complete list of SGR escape codes, either for all possible terminals or even as defined in the standard.  The supported codes should be widely portable across many terminals.
+
+## Related Projects
+
+* [github.com/fatih/color](https://pkg.go.dev/github.com/fatih/color): Color lets you use colorized outputs in terms of ANSI Escape Codes in Go (Golang).
+* [github.com/mattn/go-colorable](https://pkg.go.dev/github.com/mattn/go-colorable): Colorable writer for windows.
+* [github.com/mitchellh/colorstring](https://pkg.go.dev/github.com/mitchellh/colorstring): colorstring is a Go library for outputting colored strings to a console using a simple inline syntax in your string to specify the color to print as.
+
+## License
+
+BSD (c) Robert Johnstone
