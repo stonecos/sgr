@@ -4,8 +4,12 @@ import (
 	"strings"
 )
 
+// Style represents a set of display attributes to use when printing text.
+// A style can combine attributes such as whether the text is bold or dimmed,
+// as well as setting foreground and background colors.
 type Style string
 
+// NewStyle creates a new style by combining the specified display attributes.
 func NewStyle(op StyleOption, ops ...StyleOption) Style {
 	sb := &strings.Builder{}
 
@@ -56,6 +60,12 @@ func Underline() StyleOption {
 func Blink() StyleOption {
 	return func(sb *strings.Builder) {
 		sb.WriteByte('5')
+	}
+}
+
+func CrossedOut() StyleOption {
+	return func(sb *strings.Builder) {
+		sb.WriteByte('9')
 	}
 }
 

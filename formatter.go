@@ -55,6 +55,8 @@ func NewFormatterWithANSI() *Formatter {
 	return &defaultFormatter
 }
 
+// Boldf returns an object which will show the formatted text in bold when
+// printed using a function in package fmt.
 func (f *Formatter) Boldf(format string, a ...interface{}) interface{} {
 	if f == nil {
 		return fmt.Sprintf(format, a...)
@@ -67,6 +69,8 @@ func (f *Formatter) Boldf(format string, a ...interface{}) interface{} {
 	}
 }
 
+// Dimf returns an object which will show the formatted text dimmed when
+// printed using a function in package fmt.
 func (f *Formatter) Dimf(format string, a ...interface{}) interface{} {
 	if f == nil {
 		return fmt.Sprintf(format, a...)
@@ -79,6 +83,8 @@ func (f *Formatter) Dimf(format string, a ...interface{}) interface{} {
 	}
 }
 
+// Redf returns an object which will show the formatted text in red when
+// printed using a function in package fmt.
 func (f *Formatter) Redf(format string, a ...interface{}) interface{} {
 	if f == nil {
 		return fmt.Sprintf(format, a...)
@@ -91,6 +97,8 @@ func (f *Formatter) Redf(format string, a ...interface{}) interface{} {
 	}
 }
 
+// Greenf returns an object which will show the formatted text in green when
+// printed using a function in package fmt.
 func (f *Formatter) Greenf(format string, a ...interface{}) interface{} {
 	if f == nil {
 		return fmt.Sprintf(format, a...)
@@ -103,6 +111,8 @@ func (f *Formatter) Greenf(format string, a ...interface{}) interface{} {
 	}
 }
 
+// Style returns an object which will show the formatted text in requested
+// style when printed using a function in package fmt.
 func (f *Formatter) Style(style Style, format string, a ...interface{}) interface{} {
 	if f == nil {
 		return fmt.Sprintf(format, a...)
