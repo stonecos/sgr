@@ -2,9 +2,40 @@ package sgr_test
 
 import (
 	"fmt"
+	"io/ioutil"
+	"testing"
 
 	"git.sr.ht/~rj/sgr"
 )
+
+func BenchmarkFormatter_Bold_ansi(b *testing.B) {
+	w := ioutil.Discard
+	f := sgr.NewFormatterWithANSI()
+
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		fmt.Fprint(w, f.Bold("Hello, world!"))
+	}
+}
+
+func BenchmarkFormatter_Bold_dumb(b *testing.B) {
+	w := ioutil.Discard
+	f := (*sgr.Formatter)(nil)
+
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		fmt.Fprint(w, f.Bold("Hello, world!"))
+	}
+}
+
+func BenchmarkFormatter_Bold_none(b *testing.B) {
+	w := ioutil.Discard
+
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		fmt.Fprint(w, "Hello, world!")
+	}
+}
 
 func ExampleFormatter_Bold() {
 	// In this case, stdout does not support ANSI escape sequences
