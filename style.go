@@ -33,42 +33,56 @@ func NewStyle(op StyleOption, ops ...StyleOption) Style {
 
 type StyleOption func(*strings.Builder)
 
+// Bold will set the style to bold.
+// See NewStyle.
 func Bold() StyleOption {
 	return func(sb *strings.Builder) {
 		sb.WriteByte('1')
 	}
 }
 
+// Dim will set the style to dim.
+// See NewStyle.
 func Dim() StyleOption {
 	return func(sb *strings.Builder) {
 		sb.WriteByte('2')
 	}
 }
 
+// Italic will set the style to italic.
+// See NewStyle.
 func Italic() StyleOption {
 	return func(sb *strings.Builder) {
 		sb.WriteByte('3')
 	}
 }
 
+// Underline will set the style to underline.
+// See NewStyle.
 func Underline() StyleOption {
 	return func(sb *strings.Builder) {
 		sb.WriteByte('4')
 	}
 }
 
+// Blink will set the style to blink.
+// See NewStyle.
 func Blink() StyleOption {
 	return func(sb *strings.Builder) {
 		sb.WriteByte('5')
 	}
 }
 
+// CrossedOut will set the style to crossed-out.
+// See NewStyle.
 func CrossedOut() StyleOption {
 	return func(sb *strings.Builder) {
 		sb.WriteByte('9')
 	}
 }
 
+// FG will set the style the foreground color.
+// See NewStyle.
 func FG(clr Color) StyleOption {
 	return func(sb *strings.Builder) {
 		sb.WriteByte('3')
@@ -76,6 +90,8 @@ func FG(clr Color) StyleOption {
 	}
 }
 
+// BG will set the style the background color.
+// See NewStyle.
 func BG(clr Color) StyleOption {
 	return func(sb *strings.Builder) {
 		sb.WriteByte('4')

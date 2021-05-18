@@ -41,6 +41,7 @@ This packages does not aim to support a complete list of SGR escape codes, eithe
 * [github.com/fatih/color](https://pkg.go.dev/github.com/fatih/color): Color lets you use colorized outputs in terms of ANSI Escape Codes in Go (Golang).
 * [github.com/mattn/go-colorable](https://pkg.go.dev/github.com/mattn/go-colorable): Colorable writer for windows.
 * [github.com/mitchellh/colorstring](https://pkg.go.dev/github.com/mitchellh/colorstring): colorstring is a Go library for outputting colored strings to a console using a simple inline syntax in your string to specify the color to print as.
+* [github.com/wzshiming/ctc](https://pkg.go.dev/github.com/wzshiming/ctc): The non-invasive cross-platform terminal color library does not need to modify the Print method.
 
 ## License
 

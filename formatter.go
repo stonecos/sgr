@@ -30,6 +30,9 @@ func NewFormatter() *Formatter {
 // NewFormatterNewFormatterForFile returns a formatter suitable for use with
 // the file.
 func NewFormatterForFile(file *os.File) *Formatter {
+	// According to the man page term(7), if the value of TERM end with -m
+	// we should suppress color support.  Is this option ever used?
+
 	if os.Getenv("TERM") == "dumb" || !isatty.IsTerminal(file.Fd()) {
 		return nil
 	}
