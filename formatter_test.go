@@ -37,6 +37,37 @@ func BenchmarkFormatter_Boldf_none(b *testing.B) {
 	}
 }
 
+func BenchmarkFormatter_Style_ansi(b *testing.B) {
+	w := ioutil.Discard
+	f := sgr.NewFormatterWithANSI()
+
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		myStyle := sgr.NewStyle(sgr.Bold(), sgr.Blink(), sgr.FG(sgr.Blue))
+		fmt.Fprintf(w, "Hello, %s\n", f.Style(myStyle, "world!"))
+	}
+}
+
+func BenchmarkFormatter_Style_dumb(b *testing.B) {
+	w := ioutil.Discard
+	f := sgr.NewFormatterWithANSI()
+
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		myStyle := sgr.NewStyle(sgr.Bold(), sgr.Blink(), sgr.FG(sgr.Blue))
+		fmt.Fprintf(w, "Hello, %s\n", f.Style(myStyle, "world!"))
+	}
+}
+
+func BenchmarkFormatter_Style_none(b *testing.B) {
+	w := ioutil.Discard
+
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		fmt.Fprintf(w, "Hello, %s\n", "world!")
+	}
+}
+
 func ExampleFormatter_Boldf() {
 	// In this case, stdout does not support ANSI escape sequences
 	f := sgr.NewFormatter()
@@ -61,4 +92,18 @@ func ExampleFormatter_Boldf_badverb() {
 
 	// Output:
 	// Found %!d(format string=%d) items.
+}
+
+func ExampleFormatter_Style() {
+	// Force the use of ANSI escape sequences
+	f := sgr.NewFormatterWithANSI()
+
+	// Create our fancy, fancy style.
+	myStyle := sgr.NewStyle(sgr.Bold(), sgr.Blink(), sgr.FG(sgr.Blue))
+	// And print something.
+	fmt.Printf("%#v\n",
+		fmt.Sprintf("Hello, %s\n", f.Style(myStyle, "world!")))
+
+	// Output:
+	// "Hello, \x1b[1;5;34mworld!\x1b[0m\n"
 }

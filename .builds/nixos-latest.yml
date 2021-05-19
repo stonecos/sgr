@@ -15,7 +15,7 @@ tasks:
       go tool cover -html=cover.out -o=cover.html
   - benchmark: |
       cd sgr
-      nix-shell --pure --command "go test -v -bench Bold"
+      nix-shell --pure --command "go test -v -bench=."
   - lint: |
       cd sgr
       nix-shell --pure --arg enableLint true --command "golangci-lint run --enable-all ." || true

@@ -16,6 +16,6 @@ tasks:
       go tool cover -html=cover.out -o=cover.html
   - benchmark: |
       cd sgr
-      go test -v -bench Bold
+      go test -v -bench=.
 artifacts:
   - sgr/cover.html
