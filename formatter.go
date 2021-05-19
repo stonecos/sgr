@@ -122,14 +122,14 @@ func (f *Formatter) Style(style Style, format string, a ...interface{}) interfac
 	}
 
 	return formatter{
-		prefix: string(style),
+		prefix: []byte(style),
 		format: format,
 		args:   a,
 	}
 }
 
 type formatter struct {
-	prefix string
+	prefix []byte
 	format string
 	args   []interface{}
 }
@@ -165,7 +165,7 @@ func (s formatter) Format(f fmt.State, v rune) {
 
 	// Using Fprint to take advantage of internal optimizations that avoid
 	// converting the string to a byte slice for printing.
-	fmt.Fprint(f, s.prefix)
+	f.Write(s.prefix)
 	fmt.Fprintf(f, s.format, s.args...)
-	fmt.Fprint(f, sgrReset)
+	f.Write(sgrReset)
 }

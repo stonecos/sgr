@@ -2,12 +2,12 @@ package sgr
 
 import "fmt"
 
-const (
-	sgrReset   = "\x1b[0m"
-	sgrBold    = "\x1b[1m"
-	sgrDim     = "\x1b[2m"
-	sgrRedFG   = "\x1b[31m"
-	sgrGreenFG = "\x1b[32m"
+var (
+	sgrReset   = []byte("\x1b[0m")
+	sgrBold    = []byte("\x1b[1m")
+	sgrDim     = []byte("\x1b[2m")
+	sgrRedFG   = []byte("\x1b[31m")
+	sgrGreenFG = []byte("\x1b[32m")
 )
 
 // Bold returns an object which will show the text in bold when printed using
@@ -94,7 +94,7 @@ func (s greenFormatter) Format(f fmt.State, v rune) {
 	)
 }
 
-func format(f fmt.State, v rune, name string, sgr string, s string) {
+func format(f fmt.State, v rune, name string, sgr []byte, s string) {
 	// Check that the verb is supported.  Otherwise, print error message.
 	if v != 's' && v != 'v' {
 		// Match the error reporting from the fmt package
@@ -114,6 +114,8 @@ func format(f fmt.State, v rune, name string, sgr string, s string) {
 			fmt.Fprintf(f, "%s%*s%s", sgr, width, s, sgrReset)
 		}
 	} else {
-		fmt.Fprint(f, sgr, s, sgrReset)
+		f.Write(sgr)
+		fmt.Fprint(f, s)
+		f.Write(sgrReset)
 	}
 }
