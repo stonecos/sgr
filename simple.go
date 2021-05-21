@@ -28,7 +28,6 @@ type boldFormatter string
 func (s boldFormatter) Format(f fmt.State, v rune) {
 	format(
 		f, v,
-		"bold",
 		sgrBold,
 		string(s),
 	)
@@ -49,7 +48,6 @@ type dimFormatter string
 func (s dimFormatter) Format(f fmt.State, v rune) {
 	format(
 		f, v,
-		"dim",
 		sgrDim,
 		string(s),
 	)
@@ -70,7 +68,6 @@ type redFormatter string
 func (s redFormatter) Format(f fmt.State, v rune) {
 	format(
 		f, v,
-		"red",
 		sgrRedFG,
 		string(s),
 	)
@@ -91,17 +88,19 @@ type greenFormatter string
 func (s greenFormatter) Format(f fmt.State, v rune) {
 	format(
 		f, v,
-		"green",
 		sgrGreenFG,
 		string(s),
 	)
 }
 
-func format(f fmt.State, v rune, name string, sgr []byte, s string) {
+func format(f fmt.State, v rune, sgr []byte, s string) {
 	// Check that the verb is supported.  Otherwise, print error message.
 	if v != 's' && v != 'v' {
-		// Match the error reporting from the fmt package
-		fmt.Fprintf(f, "%%!%c(%s string=%v)", v, name, s)
+		// Match the error reporting from the fmt package.
+		// Note, this function is not always called from sgr.formatter,
+		// but that is an internal detail.  Since all invocations support
+		// the same verbs, this should be sufficient.
+		fmt.Fprintf(f, "%%!%c(sgr.formatter=%v)", v, s)
 
 		return
 	}

@@ -139,7 +139,6 @@ func (s formatter) Format(f fmt.State, v rune) {
 		format(
 			f,
 			v,
-			"sgr",
 			s.prefix,
 			s.format,
 		)

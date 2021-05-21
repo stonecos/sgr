@@ -77,7 +77,7 @@ func ExampleFormatter_Bold_badverb() {
 	fmt.Printf("Found %d items.\n", f.Bold("42"))
 
 	// Output:
-	// Found %!d(bold string=42) items.
+	// Found %!d(sgr.formatter=42) items.
 }
 
 func ExampleStyle() {
