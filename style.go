@@ -84,6 +84,13 @@ func CrossedOut() StyleOption {
 // FG will set the style the foreground color.
 // See NewStyle.
 func FG(clr Color) StyleOption {
+	if clr > Default {
+		return func(sb *bytes.Buffer) {
+			sb.WriteByte('9')
+			sb.WriteByte(byte('0' + (clr % 10)))
+		}
+	}
+
 	return func(sb *bytes.Buffer) {
 		sb.WriteByte('3')
 		sb.WriteByte(byte('0' + clr))
@@ -93,6 +100,14 @@ func FG(clr Color) StyleOption {
 // BG will set the style the background color.
 // See NewStyle.
 func BG(clr Color) StyleOption {
+	if clr > Default {
+		return func(sb *bytes.Buffer) {
+			sb.WriteByte('1')
+			sb.WriteByte('0')
+			sb.WriteByte(byte('0' + (clr % 10)))
+		}
+	}
+
 	return func(sb *bytes.Buffer) {
 		sb.WriteByte('4')
 		sb.WriteByte(byte('0' + clr))

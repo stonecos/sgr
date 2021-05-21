@@ -28,13 +28,28 @@ func main() {
 	fmt.Printf("--> %20s <--\n", f.Style(
 		sgr.NewStyle(sgr.Blink()),
 		"Hello, world!"))
+	fmt.Printf("--> %20s <--\n", f.Style(
+		sgr.NewStyle(sgr.CrossedOut()),
+		"Hello, world!"))
 
 	for i := sgr.Black; i <= sgr.White; i++ {
-		for j := sgr.Black; j <= sgr.White; j++ {
-			style := sgr.NewStyle(sgr.FG(i), sgr.BG(j))
-
-			fmt.Printf("%s", f.Style(style, "XX"))
-		}
-		fmt.Printf("\n")
+		printRow(f, i)
 	}
+	for i := sgr.Gray; i <= sgr.BrightWhite; i++ {
+		printRow(f, i)
+	}
+}
+
+func printRow(f *sgr.Formatter, bg sgr.Color) {
+	for i := sgr.Black; i <= sgr.White; i++ {
+		style := sgr.NewStyle(sgr.FG(i), sgr.BG(bg))
+
+		fmt.Printf("%s", f.Style(style, "XX"))
+	}
+	for i := sgr.Gray; i <= sgr.BrightWhite; i++ {
+		style := sgr.NewStyle(sgr.FG(i), sgr.BG(bg))
+
+		fmt.Printf("%s", f.Style(style, "XX"))
+	}
+	fmt.Printf("\n")
 }
