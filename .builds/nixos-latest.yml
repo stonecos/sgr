@@ -19,5 +19,9 @@ tasks:
   - lint: |
       cd sgr
       nix-shell --pure --arg enableLint true --command "golangci-lint run --enable-all ." || true
+  - examples: |
+      cd sgr
+      nix-shell --pure --command "go run example/simple.go"
+      nix-shell --pure --command "go run example/color.go"
 artifacts:
   - sgr/cover.html

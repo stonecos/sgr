@@ -17,5 +17,9 @@ tasks:
   - benchmark: |
       cd sgr
       go test -v -bench=.
+  - examples: |
+      cd sgr/example
+      go run simple.go
+      go run color.go
 artifacts:
   - sgr/cover.html
