@@ -1,6 +1,9 @@
 package sgr
 
-import "fmt"
+import (
+	"fmt"
+	"io"
+)
 
 var (
 	sgrReset   = []byte("\x1b[0m")
@@ -114,8 +117,11 @@ func format(f fmt.State, v rune, name string, sgr []byte, s string) {
 			fmt.Fprintf(f, "%s%*s%s", sgr, width, s, sgrReset)
 		}
 	} else {
-		f.Write(sgr)
-		fmt.Fprint(f, s)
-		f.Write(sgrReset)
+		// We are writing to a memory buffer.  The following calls will
+		// not return an error.
+
+		_, _ = f.Write(sgr)
+		_, _ = io.WriteString(f, s)
+		_, _ = f.Write(sgrReset)
 	}
 }
