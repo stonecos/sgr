@@ -1,4 +1,7 @@
 image: nixos/latest
+packages:
+    - nixos.go
+    - nixos.golangci-lint
 secrets:
   - 9853f30c-f288-4c16-bde4-9614105439eb
 tasks:
@@ -8,9 +11,9 @@ tasks:
   - test: |
       cd sgr
       nix-shell --pure --command "go test -v ./..."
+      nix-shell --pure --arg enableLint true --command "golangci-lint run -v --enable=ineffassign,misspell,gosec,govet ./..."
   - coverprofile: |
       cd sgr
-      nix-env -i go
       go test -coverprofile=cover.out ./...
       go tool cover -html=cover.out -o=cover.html
   - benchmark: |
@@ -18,7 +21,7 @@ tasks:
       nix-shell --pure --command "go test -v -bench=."
   - lint: |
       cd sgr
-      nix-shell --pure --arg enableLint true --command "golangci-lint run --enable-all ./..." || true
+      nix-shell --pure --arg enableLint true --command "golangci-lint run -v --enable-all ./..." || true
   - examples: |
       cd sgr
       nix-shell --pure --command "go run example/simple/main.go"

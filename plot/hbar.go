@@ -73,9 +73,9 @@ func (hb *hbar) Format(f fmt.State, v rune) {
 	// Note: All of the following write to the internal buffer that is part
 	// of fmt.State.  No need to check for errors.
 	if hb.style != "" {
-		io.WriteString(f, hb.style)
+		_, _ = io.WriteString(f, hb.style)
 		pad(f, midpoint, hb.fill)
-		io.WriteString(f, "\x1b[0m" /* reset*/)
+		_, _ = io.WriteString(f, "\x1b[0m" /* reset*/)
 		pad(f, width-midpoint, fillSpaces)
 	} else {
 		pad(f, midpoint, hb.fill)
@@ -86,9 +86,9 @@ func (hb *hbar) Format(f fmt.State, v rune) {
 func pad(f io.Writer, cnt int, fill string) {
 	fl := len(fill)
 	for fl < cnt {
-		io.WriteString(f, fill)
+		_, _ = io.WriteString(f, fill)
 		cnt -= fl
 	}
 
-	io.WriteString(f, fill[:cnt])
+	_, _ = io.WriteString(f, fill[:cnt])
 }
