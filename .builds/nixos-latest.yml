@@ -4,24 +4,24 @@ secrets:
 tasks:
   - build: |
       cd sgr
-      nix-shell --pure --command "go build -v ."
+      nix-shell --pure --command "go build -v ./..."
   - test: |
       cd sgr
-      nix-shell --pure --command "go test -v ."
+      nix-shell --pure --command "go test -v ./..."
   - coverprofile: |
       cd sgr
       nix-env -i go
-      go test -coverprofile=cover.out
+      go test -coverprofile=cover.out ./...
       go tool cover -html=cover.out -o=cover.html
   - benchmark: |
       cd sgr
       nix-shell --pure --command "go test -v -bench=."
   - lint: |
       cd sgr
-      nix-shell --pure --arg enableLint true --command "golangci-lint run --enable-all ." || true
+      nix-shell --pure --arg enableLint true --command "golangci-lint run --enable-all ./..." || true
   - examples: |
       cd sgr
-      nix-shell --pure --command "go run example/simple.go"
-      nix-shell --pure --command "go run example/color.go"
+      nix-shell --pure --command "go run example/simple/main.go"
+      nix-shell --pure --command "go run example/color/main.go"
 artifacts:
   - sgr/cover.html

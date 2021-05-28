@@ -73,6 +73,15 @@ func Blink() StyleOption {
 	}
 }
 
+// Reverse will set the style to reverse video, which swaps the foreground and
+// background colors.
+// See NewStyle.
+func Reverse() StyleOption {
+	return func(sb *bytes.Buffer) {
+		sb.WriteByte('7')
+	}
+}
+
 // CrossedOut will set the style to crossed-out.
 // See NewStyle.
 func CrossedOut() StyleOption {
