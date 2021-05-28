@@ -97,3 +97,48 @@ func ExampleStyle() {
 	// "Hello, world!\n"
 	// "Hello, \x1b[1;32;43mworld\x1b[0m!\n"
 }
+
+func TestSimple(t *testing.T) {
+	dumb := (*sgr.Formatter)(nil)
+	ansi := sgr.NewFormatterWithANSI()
+
+	cases := []struct {
+		in     interface{}
+		format string
+		out    string
+	}{
+		{dumb.Bold("abcd"), "%s", "abcd"},
+		{dumb.Bold("abcd"), "%8s", "    abcd"},
+		{dumb.Bold("abcd"), "%-8s", "abcd    "},
+		{ansi.Bold("abcd"), "%s", "\x1b[1mabcd\x1b[0m"},
+		{ansi.Bold("abcd"), "%7s", "\x1b[1m   abcd\x1b[0m"},
+		{ansi.Bold("abcd"), "%-7s", "\x1b[1mabcd   \x1b[0m"},
+		{dumb.Dim("abcd"), "%s", "abcd"},
+		{dumb.Dim("abcd"), "%9s", "     abcd"},
+		{dumb.Dim("abcd"), "%-9s", "abcd     "},
+		{ansi.Dim("abcd"), "%s", "\x1b[2mabcd\x1b[0m"},
+		{ansi.Dim("abcd"), "%8s", "\x1b[2m    abcd\x1b[0m"},
+		{ansi.Dim("abcd"), "%-8s", "\x1b[2mabcd    \x1b[0m"},
+		{dumb.Red("abcd"), "%s", "abcd"},
+		{dumb.Red("abcd"), "%8s", "    abcd"},
+		{dumb.Red("abcd"), "%-8s", "abcd    "},
+		{ansi.Red("abcd"), "%s", "\x1b[31mabcd\x1b[0m"},
+		{ansi.Red("abcd"), "%8s", "\x1b[31m    abcd\x1b[0m"},
+		{ansi.Red("abcd"), "%-8s", "\x1b[31mabcd    \x1b[0m"},
+		{dumb.Green("abcd"), "%s", "abcd"},
+		{dumb.Green("abcd"), "%8s", "    abcd"},
+		{dumb.Green("abcd"), "%-8s", "abcd    "},
+		{ansi.Green("abcd"), "%s", "\x1b[32mabcd\x1b[0m"},
+		{ansi.Green("abcd"), "%8s", "\x1b[32m    abcd\x1b[0m"},
+		{ansi.Green("abcd"), "%-8s", "\x1b[32mabcd    \x1b[0m"},
+	}
+
+	for _, v := range cases {
+		t.Run(v.out, func(t *testing.T) {
+			out := fmt.Sprintf(v.format, v.in)
+			if out != v.out {
+				t.Errorf("want %#v, got %#v", v.out, out)
+			}
+		})
+	}
+}
