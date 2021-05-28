@@ -26,5 +26,6 @@ tasks:
       cd sgr
       nix-shell --pure --command "go run example/simple/main.go"
       nix-shell --pure --command "go run example/color/main.go"
+      nix-shell --pure --command "go run example/style/main.go"
 artifacts:
   - sgr/cover.html

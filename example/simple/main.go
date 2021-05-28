@@ -1,3 +1,4 @@
+// Package simple shows the simple text formatting options.
 package main
 
 import (

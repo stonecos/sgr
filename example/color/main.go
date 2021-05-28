@@ -1,3 +1,4 @@
+// Package color shows all of the foreground and background color options.
 package main
 
 import (
@@ -8,29 +9,6 @@ import (
 
 func main() {
 	f := sgr.NewFormatter()
-
-	fmt.Printf("--> %20s <--\n", f.Style(
-		sgr.NewStyle(sgr.Bold(), sgr.FG(sgr.Red)),
-		"Hello, world!"))
-	fmt.Printf("--> %20s <--\n", f.Style(
-		sgr.NewStyle(sgr.Dim(), sgr.FG(sgr.Red)),
-		"Hello, world!"))
-	fmt.Printf("--> %20s <--\n", f.Style(
-		sgr.NewStyle(sgr.FG(sgr.Red), sgr.BG(sgr.White)),
-		"Hello, world!"))
-
-	fmt.Printf("--> %20s <--\n", f.Style(
-		sgr.NewStyle(sgr.Italic()),
-		"Hello, world!"))
-	fmt.Printf("--> %20s <--\n", f.Style(
-		sgr.NewStyle(sgr.Underline()),
-		"Hello, world!"))
-	fmt.Printf("--> %20s <--\n", f.Style(
-		sgr.NewStyle(sgr.Blink()),
-		"Hello, world!"))
-	fmt.Printf("--> %20s <--\n", f.Style(
-		sgr.NewStyle(sgr.CrossedOut()),
-		"Hello, world!"))
 
 	for i := sgr.Black; i <= sgr.White; i++ {
 		printRow(f, i)

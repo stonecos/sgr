@@ -1,3 +1,4 @@
+// Package horizontalbar shows examples of horizontal bars from package plot.
 package main
 
 import (

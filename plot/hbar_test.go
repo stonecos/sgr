@@ -14,7 +14,9 @@ func ExampleHorizontalBar() {
 	for i := 0; i <= 5; i++ {
 		v := float64(i) * 0.2
 		fmt.Printf("%#v\n",
-			fmt.Sprintf("[%20f] %3.0f%%\n", plot.HorizontalBar(f, v, sgr.Green), v*100),
+			fmt.Sprintf("[%20f] %3.0f%%\n",
+				plot.HorizontalBar(f, v, sgr.Green),
+				v*100),
 		)
 	}
 
@@ -33,7 +35,9 @@ func ExampleHorizontalBar_noansi() {
 
 	for i := 0; i <= 5; i++ {
 		v := float64(i) * 0.2
-		fmt.Printf("[%20f] %3.0f%%\n", plot.HorizontalBar(f, v, sgr.Green), v*100)
+		fmt.Printf("[%20f] %3.0f%%\n",
+			plot.HorizontalBar(f, v, sgr.Green),
+			v*100)
 	}
 
 	// Output:
