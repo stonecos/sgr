@@ -18,6 +18,16 @@ func BenchmarkFormatter_Bold_ansi(b *testing.B) {
 	}
 }
 
+func BenchmarkFormatter_Bold_width(b *testing.B) {
+	w := ioutil.Discard
+	f := sgr.NewFormatterWithANSI()
+
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		fmt.Fprintf(w, "%20s", f.Bold("Hello, world!"))
+	}
+}
+
 func BenchmarkFormatter_Bold_dumb(b *testing.B) {
 	w := ioutil.Discard
 	f := (*sgr.Formatter)(nil)

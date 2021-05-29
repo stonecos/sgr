@@ -6,11 +6,7 @@ import (
 	"math"
 
 	"git.sr.ht/~rj/sgr"
-)
-
-const (
-	fillSpaces = "            "
-	fillSolid  = "############"
+	"git.sr.ht/~rj/sgr/internal/pad"
 )
 
 // HorizontalBar returns an object which will show a horizontal bar when
@@ -25,7 +21,6 @@ func HorizontalBar(f *sgr.Formatter, value float64, color sgr.Color) interface{}
 	if f == nil {
 		return &hbar{
 			value: value,
-			fill:  fillSolid,
 		}
 	}
 
@@ -37,7 +32,6 @@ func HorizontalBar(f *sgr.Formatter, value float64, color sgr.Color) interface{}
 	if color == sgr.Default {
 		return &hbar{
 			value: value,
-			fill:  fillSpaces,
 			style: string(
 				sgr.NewStyle(sgr.Reverse()),
 			),
@@ -46,7 +40,6 @@ func HorizontalBar(f *sgr.Formatter, value float64, color sgr.Color) interface{}
 
 	return &hbar{
 		value: value,
-		fill:  fillSpaces,
 		style: string(
 			sgr.NewStyle(sgr.FG(color), sgr.BG(color)),
 		),
@@ -55,7 +48,6 @@ func HorizontalBar(f *sgr.Formatter, value float64, color sgr.Color) interface{}
 
 type hbar struct {
 	value float64
-	fill  string
 	style string
 }
 
@@ -82,21 +74,12 @@ func (hb *hbar) Format(f fmt.State, v rune) {
 	// of fmt.State.  No need to check for errors.
 	if hb.style != "" {
 		_, _ = io.WriteString(f, hb.style)
-		pad(f, midpoint, hb.fill)
-		_, _ = io.WriteString(f, "\x1b[0m" /* reset*/)
-		pad(f, width-midpoint, fillSpaces)
+		pad.WriteSpaces(f, midpoint)
+		_, _ = io.WriteString(f, "\x1b[0m" /* reset */)
+		pad.WriteSpaces(f, width-midpoint)
 	} else {
-		pad(f, midpoint, hb.fill)
-		pad(f, width-midpoint, fillSpaces)
+		const fillSolid = "################################"
+		pad.WritePadding(f, midpoint, fillSolid)
+		pad.WriteSpaces(f, width-midpoint)
 	}
-}
-
-func pad(f io.Writer, cnt int, fill string) {
-	fl := len(fill)
-	for fl < cnt {
-		_, _ = io.WriteString(f, fill)
-		cnt -= fl
-	}
-
-	_, _ = io.WriteString(f, fill[:cnt])
 }

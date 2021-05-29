@@ -3,6 +3,8 @@ package sgr
 import (
 	"fmt"
 	"io"
+
+	"git.sr.ht/~rj/sgr/internal/pad"
 )
 
 var (
@@ -109,16 +111,21 @@ func format(f fmt.State, v rune, sgr []byte, s string) {
 		s = s[:prec]
 	}
 
+	// We are writing to a memory buffer.  The following calls to io.Write will
+	// not return an error.
 	if width, ok := f.Width(); ok && len(s) < width {
 		if f.Flag('-') {
-			fmt.Fprintf(f, "%s%-*s%s", sgr, width, s, sgrReset)
+			_, _ = f.Write(sgr)
+			_, _ = io.WriteString(f, s)
+			pad.WriteSpaces(f, width-len(s))
+			_, _ = f.Write(sgrReset)
 		} else {
-			fmt.Fprintf(f, "%s%*s%s", sgr, width, s, sgrReset)
+			_, _ = f.Write(sgr)
+			pad.WriteSpaces(f, width-len(s))
+			_, _ = io.WriteString(f, s)
+			_, _ = f.Write(sgrReset)
 		}
 	} else {
-		// We are writing to a memory buffer.  The following calls will
-		// not return an error.
-
 		_, _ = f.Write(sgr)
 		_, _ = io.WriteString(f, s)
 		_, _ = f.Write(sgrReset)
