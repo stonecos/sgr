@@ -10,11 +10,11 @@ import (
 
 const (
 	fillSpaces = "            "
-	fillXs     = "XXXXXXXXXXXX"
+	fillSolid  = "############"
 )
 
 // HorizontalBar returns an object which will show a horizontal bar when
-// printed using a function in package fmt.  The parameter value should be
+// printed using a function in package fmt.  The parameter value must be
 // in the range 0 to 1 inclusive, and sets the percentage of the bar that
 // will be filled.
 //
@@ -25,7 +25,7 @@ func HorizontalBar(f *sgr.Formatter, value float64, color sgr.Color) interface{}
 	if f == nil {
 		return &hbar{
 			value: value,
-			fill:  fillXs,
+			fill:  fillSolid,
 		}
 	}
 
@@ -69,6 +69,14 @@ func (hb *hbar) Format(f fmt.State, v rune) {
 
 	// Determine how many characters to fill, and how many to pad.
 	midpoint := int(math.Round(hb.value * float64(width)))
+
+	// If the caller did not provide a value between 0 and 1, the midpoint
+	// may not be a valid value.  Although the standard library often panics
+	// on programming bugs, the package fmt takes a different approach.
+	if midpoint < 0 || midpoint > width {
+		fmt.Fprintf(f, "%%!(BADVALUE)%g", hb.value)
+		return
+	}
 
 	// Note: All of the following write to the internal buffer that is part
 	// of fmt.State.  No need to check for errors.

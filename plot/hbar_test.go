@@ -29,7 +29,7 @@ func ExampleHorizontalBar() {
 	// "[\x1b[32;42m                    \x1b[0m] 100%\n"
 }
 
-func ExampleHorizontalBar_noansi() {
+func ExampleHorizontalBar_no_ansi() {
 	// A SGR formatter that disables ANSI escape sequences.
 	f := (*sgr.Formatter)(nil)
 
@@ -42,9 +42,25 @@ func ExampleHorizontalBar_noansi() {
 
 	// Output:
 	// [                    ]   0%
-	// [XXXX                ]  20%
-	// [XXXXXXXX            ]  40%
-	// [XXXXXXXXXXXX        ]  60%
-	// [XXXXXXXXXXXXXXXX    ]  80%
-	// [XXXXXXXXXXXXXXXXXXXX] 100%
+	// [####                ]  20%
+	// [########            ]  40%
+	// [############        ]  60%
+	// [################    ]  80%
+	// [####################] 100%
+}
+
+func ExampleHorizontalBar_bad_value() {
+	// A SGR formatter that disables ANSI escape sequences.
+	f := (*sgr.Formatter)(nil)
+
+	// Use a value that is not 0 to 1 inclusive.
+	// Precondition violation.
+	value := 1.5
+
+	fmt.Printf("[%20f] %3.0f%%\n",
+		plot.HorizontalBar(f, value, sgr.Green),
+		value*100)
+
+	// Output:
+	// [%!(BADVALUE)1.5] 150%
 }
