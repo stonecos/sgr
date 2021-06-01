@@ -3,7 +3,6 @@ package plot
 import (
 	"fmt"
 	"io"
-	"math"
 
 	"git.sr.ht/~rj/sgr"
 	"git.sr.ht/~rj/sgr/internal/pad"
@@ -60,7 +59,7 @@ func (hb *hbar) Format(f fmt.State, v rune) {
 	}
 
 	// Determine how many characters to fill, and how many to pad.
-	midpoint := int(math.Round(hb.value * float64(width)))
+	midpoint := mulRound(width, hb.value)
 
 	// If the caller did not provide a value between 0 and 1, the midpoint
 	// may not be a valid value.  Although the standard library often panics
