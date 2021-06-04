@@ -1,9 +1,11 @@
 package sgr
 
-// Color is one of the original basic colors provided by the original ANSI
-// standard.
+// Color represents a color that can be used to set the foreground or
+// background color for text.
 type Color uint8
 
+// The following colors are the standard color provided by the ANSI
+// standard.
 const (
 	Black Color = iota
 	Red

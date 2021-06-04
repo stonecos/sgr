@@ -27,7 +27,7 @@ func NewFormatter() *Formatter {
 	return NewFormatterForFile(os.Stdout)
 }
 
-// NewFormatterNewFormatterForFile returns a formatter suitable for use with
+// NewFormatterForFile returns a formatter suitable for use with
 // the file.
 func NewFormatterForFile(file *os.File) *Formatter {
 	// According to the man page term(7), if the value of TERM end with -m
