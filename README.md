@@ -5,6 +5,8 @@
 
 Package sgr provides formatters to write ANSI escape sequences that can format and colorize text.
 
+![Banner image](https://rj.srht.site/sgr/banner.svg)
+
 ## Install
 
 The package can be installed from the command line using the [go](https://golang.org/cmd/go/) tool.  There are no dependencies beyond the standard library.  Any version of Go should work.

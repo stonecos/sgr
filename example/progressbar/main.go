@@ -1,4 +1,4 @@
-// Package horizontalbar shows examples of horizontal bars from package plot.
+// Package progressbar shows a updating progress bar based on package plot.
 package main
 
 import (

@@ -1,0 +1,32 @@
+image: nixos/latest
+packages:
+    - nixos.go
+    - nixos.git
+    - nixos.termtosvg
+secrets:
+  - 9853f30c-f288-4c16-bde4-9614105439eb
+sources:
+  - git@git.sr.ht:~rj/srht-pages
+tasks:
+  - init: |
+      mkdir -p srht-pages/sgr
+  - coverprofile: |
+      cd sgr
+      go test -coverprofile=cover.out ./...
+      go tool cover -html=cover.out -o=../srht-pages/sgr/cover.html
+  - banner: |
+      cd sgr
+      termtosvg /tmp/sgr-banner -g 80x12 --still-frames --command "go run example/banner/main.go"
+      FILENAME=$(ls /tmp/sgr-banner | sort -r | head -n 1)
+      mv /tmp/sgr-banner/$FILENAME ../srht-pages/sgr/banner.svg
+  - publish: |
+      cd sgr
+      export DESCRIBE=`git describe`
+      cd ../srht-pages
+      git add sgr/*
+      if [[ ! -z $(git diff --cached --name-only) ]]; then
+        git config user.name builds.sr.ht
+        git config user.email ""
+        git commit -m "Publish from sgr-${DESCRIBE}"
+        GIT_SSH_COMMAND="ssh -o StrictHostKeyChecking=no" git push 
+      fi;
