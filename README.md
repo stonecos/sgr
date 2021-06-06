@@ -32,7 +32,9 @@ func main() {
 
 ## Contribute
 
-Feedback and PRs welcome.  You can also [submit an issue](https://lists.sr.ht/~rj/sgr).
+To submit bug reports and suggestions, please use the [issue tracker](https://todo.sr.ht/~rj/sgr).
+
+Discussions occur using the [mailing list](https://lists.sr.ht/~rj/sgr).  The mailing list can also be used to submit patches.
 
 ### Scope
 
