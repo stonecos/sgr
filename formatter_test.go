@@ -8,6 +8,12 @@ import (
 	"git.sr.ht/~rj/sgr"
 )
 
+func BenchmarkNewFormatter(b *testing.B) {
+	for i := 0; i < b.N; i++ {
+		_ = sgr.NewFormatter()
+	}
+}
+
 func BenchmarkFormatter_Boldf_ansi(b *testing.B) {
 	w := ioutil.Discard
 	f := sgr.NewFormatterWithANSI()

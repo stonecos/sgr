@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"sync"
 
 	"github.com/mattn/go-isatty"
 )
@@ -11,6 +12,10 @@ import (
 var (
 	// Formatter used when ANSI escape sequences are supported.
 	defaultFormatter Formatter
+
+	// Memoization for NewFormatter
+	newFormatterVal  *Formatter
+	newFormatterOnce sync.Once
 )
 
 // A Formatter contains information about the capabilities of the output
@@ -24,7 +29,11 @@ type Formatter struct{}
 
 // NewFormatter returns a formatter suitable for use with Stdout.
 func NewFormatter() *Formatter {
-	return NewFormatterForFile(os.Stdout)
+	newFormatterOnce.Do(func() {
+		newFormatterVal = NewFormatterForFile(os.Stdout)
+	})
+
+	return newFormatterVal
 }
 
 // NewFormatterForFile returns a formatter suitable for use with
