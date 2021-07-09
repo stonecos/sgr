@@ -10,17 +10,22 @@ import (
 type Style []byte
 
 // NewStyle creates a new style by combining the specified display attributes.
-func NewStyle(op StyleOption, ops ...StyleOption) Style {
+func NewStyle(ops ...StyleOption) Style {
+	// If no options are provided, return the escape sequence for a reset.
+	if len(ops) == 0 {
+		return sgrReset
+	}
+
 	sb := &bytes.Buffer{}
 
 	// Prefix for the escape sequence
 	sb.WriteString("\x1b[")
 
 	// Apply first option
-	op(sb)
+	ops[0](sb)
 
 	// Apply rest of options
-	for _, v := range ops {
+	for _, v := range ops[1:] {
 		sb.WriteByte(';')
 		v(sb)
 	}

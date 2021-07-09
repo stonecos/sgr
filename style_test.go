@@ -7,6 +7,24 @@ import (
 	"git.sr.ht/~rj/sgr"
 )
 
+func BenchmarkNewStyle_Bold(b *testing.B) {
+	for i := 0; i < b.N; i++ {
+		_ = sgr.NewStyle(sgr.Bold())
+	}
+}
+
+func BenchmarkNewStyle_FG(b *testing.B) {
+	for i := 0; i < b.N; i++ {
+		_ = sgr.NewStyle(sgr.FG(sgr.Yellow))
+	}
+}
+
+func BenchmarkNewStyle(b *testing.B) {
+	for i := 0; i < b.N; i++ {
+		_ = sgr.NewStyle(sgr.Bold(), sgr.Italic(), sgr.FG(sgr.Red), sgr.BG(sgr.Green))
+	}
+}
+
 func TestNewStyle(t *testing.T) {
 	ops := func(ops ...sgr.StyleOption) []sgr.StyleOption {
 		return ops
@@ -30,7 +48,7 @@ func TestNewStyle(t *testing.T) {
 
 	for _, v := range cases {
 		t.Run(fmt.Sprintf("%#v", v.out), func(t *testing.T) {
-			style := sgr.NewStyle(v.options[0], v.options[1:]...)
+			style := sgr.NewStyle(v.options...)
 			if string(style) != v.out {
 				t.Errorf("want %#v, got %#v", v.out, string(style))
 			}
