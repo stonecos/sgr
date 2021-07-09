@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"io"
 	"os"
+	"strings"
 	"sync"
 
 	"github.com/mattn/go-isatty"
@@ -11,7 +12,10 @@ import (
 
 var (
 	// Formatter used when ANSI escape sequences are supported.
-	defaultFormatter Formatter
+	monoFormatter      = Formatter{colorDepth: 1}
+	defaultFormatter   = Formatter{colorDepth: 4}
+	paletteFormatter   = Formatter{colorDepth: 8}
+	truecolorFormatter = Formatter{colorDepth: 24}
 
 	// Memoization for NewFormatter
 	newFormatterVal  *Formatter
@@ -25,7 +29,9 @@ var (
 // Methods on this type all support being called with a nil pointer.  This
 // state suppresses all escape sequences, and, in some cases, allows
 // optimizations where strings are passed through directly.
-type Formatter struct{}
+type Formatter struct {
+	colorDepth int
+}
 
 // NewFormatter returns a formatter suitable for use with Stdout.
 func NewFormatter() *Formatter {
@@ -39,14 +45,16 @@ func NewFormatter() *Formatter {
 // NewFormatterForFile returns a formatter suitable for use with
 // the file.
 func NewFormatterForFile(file *os.File) *Formatter {
-	// According to the man page term(7), if the value of TERM end with -m
-	// we should suppress color support.  Is this option ever used?
-
-	if os.Getenv("TERM") == "dumb" || !isatty.IsTerminal(file.Fd()) {
+	term := os.Getenv("TERM")
+	if term == "dumb" || !isatty.IsTerminal(file.Fd()) {
 		return nil
 	}
 
-	return &defaultFormatter
+	if _, nocolor := os.LookupEnv("NO_COLOR"); nocolor {
+		return &monoFormatter
+	}
+
+	return NewFormatterWithANSI(term)
 }
 
 // NewFormatterForWriter returns a formatter suitable for use with
@@ -63,8 +71,29 @@ func NewFormatterForWriter(w io.Writer) *Formatter {
 // NewFormatterWithANSI returns a formatter that will always use ANSI escape
 // sequences.  This function exists for testing, and should not be used in
 // normal code.
-func NewFormatterWithANSI() *Formatter {
+func NewFormatterWithANSI(term string) *Formatter {
+	if strings.HasSuffix(term, "-m") {
+		return &monoFormatter
+	}
+
+	if strings.HasSuffix(term, "-256color") {
+		return &paletteFormatter
+	}
+
+	if strings.HasSuffix(term, "-truecolor") {
+		return &truecolorFormatter
+	}
+
 	return &defaultFormatter
+}
+
+// ColorDepth returns the bit-depth used by the terminal to represent colors.
+func (f *Formatter) ColorDepth() int {
+	if f == nil {
+		return 0
+	}
+
+	return f.colorDepth
 }
 
 // Boldf returns an object which will show the formatted text in bold when

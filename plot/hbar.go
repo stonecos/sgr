@@ -32,7 +32,7 @@ func HorizontalBar(f *sgr.Formatter, value float64, color sgr.Color) interface{}
 		return &hbar{
 			value: value,
 			style: string(
-				sgr.NewStyle(sgr.Reverse()),
+				f.NewStyle(sgr.Reverse()),
 			),
 		}
 	}
@@ -40,7 +40,7 @@ func HorizontalBar(f *sgr.Formatter, value float64, color sgr.Color) interface{}
 	return &hbar{
 		value: value,
 		style: string(
-			sgr.NewStyle(sgr.FG(color), sgr.BG(color)),
+			f.NewStyle(sgr.FG(color), sgr.BG(color)),
 		),
 	}
 }

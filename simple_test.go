@@ -10,7 +10,7 @@ import (
 
 func BenchmarkFormatter_Bold_ansi(b *testing.B) {
 	w := ioutil.Discard
-	f := sgr.NewFormatterWithANSI()
+	f := sgr.NewFormatterWithANSI("")
 
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
@@ -20,7 +20,7 @@ func BenchmarkFormatter_Bold_ansi(b *testing.B) {
 
 func BenchmarkFormatter_Bold_width(b *testing.B) {
 	w := ioutil.Discard
-	f := sgr.NewFormatterWithANSI()
+	f := sgr.NewFormatterWithANSI("")
 
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
@@ -54,7 +54,7 @@ func ExampleFormatter_Bold() {
 		fmt.Sprintf("Hello, %s!\n", f.Bold("world")))
 
 	// Force the use of ANSI escape sequences
-	f = sgr.NewFormatterWithANSI()
+	f = sgr.NewFormatterWithANSI("")
 	fmt.Printf("%#v\n",
 		fmt.Sprintf("Hello, %s!\n", f.Bold("world")))
 
@@ -65,7 +65,7 @@ func ExampleFormatter_Bold() {
 
 func ExampleFormatter_Bold_flags() {
 	// Force the use of ANSI escape sequences
-	f := sgr.NewFormatterWithANSI()
+	f := sgr.NewFormatterWithANSI("")
 	fmt.Printf("%#v\n%#v\n%#v\n%#v\n",
 		fmt.Sprintf(">%s<", f.Bold("Hello, world")),
 		fmt.Sprintf(">%20s<", f.Bold("Hello, world")),
@@ -82,7 +82,7 @@ func ExampleFormatter_Bold_flags() {
 
 func ExampleFormatter_Bold_badverb() {
 	// Force the use of ANSI escape sequences
-	f := sgr.NewFormatterWithANSI()
+	f := sgr.NewFormatterWithANSI("")
 	// Oops.  Wrong verb used.
 	fmt.Printf("Found %d items.\n", f.Bold("42"))
 
@@ -99,7 +99,7 @@ func ExampleStyle() {
 		fmt.Sprintf("Hello, %s!\n", f.Style(s, "world")))
 
 	// Force the use of ANSI escape sequences
-	f = sgr.NewFormatterWithANSI()
+	f = sgr.NewFormatterWithANSI("")
 	fmt.Printf("%#v\n",
 		fmt.Sprintf("Hello, %s!\n", f.Style(s, "world")))
 
@@ -110,7 +110,7 @@ func ExampleStyle() {
 
 func TestSimple(t *testing.T) {
 	dumb := (*sgr.Formatter)(nil)
-	ansi := sgr.NewFormatterWithANSI()
+	ansi := sgr.NewFormatterWithANSI("")
 
 	cases := []struct {
 		in     interface{}

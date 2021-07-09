@@ -16,7 +16,7 @@ func BenchmarkNewFormatter(b *testing.B) {
 
 func BenchmarkFormatter_Boldf_ansi(b *testing.B) {
 	w := ioutil.Discard
-	f := sgr.NewFormatterWithANSI()
+	f := sgr.NewFormatterWithANSI("")
 
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
@@ -45,7 +45,7 @@ func BenchmarkFormatter_Boldf_none(b *testing.B) {
 
 func BenchmarkFormatter_Style_ansi(b *testing.B) {
 	w := ioutil.Discard
-	f := sgr.NewFormatterWithANSI()
+	f := sgr.NewFormatterWithANSI("")
 
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
@@ -56,7 +56,7 @@ func BenchmarkFormatter_Style_ansi(b *testing.B) {
 
 func BenchmarkFormatter_Style_dumb(b *testing.B) {
 	w := ioutil.Discard
-	f := sgr.NewFormatterWithANSI()
+	f := (*sgr.Formatter)(nil)
 
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
@@ -81,7 +81,7 @@ func ExampleFormatter_Boldf() {
 		fmt.Sprintf("Found %s items.\n", f.Boldf("%d", 42)))
 
 	// Force the use of ANSI escape sequences
-	f = sgr.NewFormatterWithANSI()
+	f = sgr.NewFormatterWithANSI("")
 	fmt.Printf("%#v\n",
 		fmt.Sprintf("Found %s items.\n", f.Boldf("%d", 42)))
 
@@ -92,7 +92,7 @@ func ExampleFormatter_Boldf() {
 
 func ExampleFormatter_Boldf_badverb() {
 	// Force the use of ANSI escape sequences
-	f := sgr.NewFormatterWithANSI()
+	f := sgr.NewFormatterWithANSI("")
 	// Oops.  Wrong verb used.
 	fmt.Printf("Found %d items.\n", f.Boldf("%d", 42))
 
@@ -102,7 +102,7 @@ func ExampleFormatter_Boldf_badverb() {
 
 func ExampleFormatter_Style() {
 	// Force the use of ANSI escape sequences
-	f := sgr.NewFormatterWithANSI()
+	f := sgr.NewFormatterWithANSI("")
 
 	// Create our fancy, fancy style.
 	myStyle := sgr.NewStyle(sgr.Bold(), sgr.Blink(), sgr.FG(sgr.Blue))

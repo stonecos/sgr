@@ -12,7 +12,7 @@ import (
 func main() {
 	f := sgr.NewFormatter()
 
-	italic := sgr.NewStyle(sgr.Italic())
+	italic := f.NewStyle(sgr.Italic())
 	fmt.Println(f.Bold("sgr:"), "formatters to write ANSI escape sequences")
 	fmt.Println("that can", f.Style(italic, "format"), "and",
 		colorize(f, "colorize", sgr.Red, sgr.White), "text.")
@@ -36,7 +36,7 @@ func colorize(f *sgr.Formatter, text string, clr1, clr2 sgr.Color) string {
 
 	c := clr1
 	for _, v := range text {
-		fmt.Fprintf(out, "%s", f.Style(sgr.NewStyle(sgr.FG(c)), string(v)))
+		fmt.Fprintf(out, "%s", f.Style(f.NewStyle(sgr.FG(c)), string(v)))
 		c++
 		if c > clr2 {
 			c = clr1
@@ -49,9 +49,9 @@ func colorize(f *sgr.Formatter, text string, clr1, clr2 sgr.Color) string {
 func printRow(f *sgr.Formatter, name string, color sgr.Color) {
 	const spaces = "        "
 
-	fg := sgr.NewStyle(sgr.FG(color))
-	bg := sgr.NewStyle(sgr.BG(color))
-	bold := sgr.NewStyle(sgr.Bold(), sgr.FG(color))
+	fg := f.NewStyle(sgr.FG(color))
+	bg := f.NewStyle(sgr.BG(color))
+	bold := f.NewStyle(sgr.Bold(), sgr.FG(color))
 
 	fmt.Printf("%-8s%s %s\n", f.Style(fg, name), f.Style(bg, spaces), f.Style(bold, name))
 }

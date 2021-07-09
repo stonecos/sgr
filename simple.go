@@ -58,7 +58,7 @@ func (s dimFormatter) Format(f fmt.State, v rune) {
 // Red returns an object which will show the text in red when printed using
 // a function in package fmt.
 func (f *Formatter) Red(text string) interface{} {
-	if f == nil {
+	if f == nil || f.colorDepth <= 1 {
 		return text
 	}
 
@@ -78,7 +78,7 @@ func (s redFormatter) Format(f fmt.State, v rune) {
 // Green returns an object which will show the text in green when printed using
 // a function in package fmt.
 func (f *Formatter) Green(text string) interface{} {
-	if f == nil {
+	if f == nil || f.colorDepth <= 1 {
 		return text
 	}
 

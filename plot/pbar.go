@@ -26,7 +26,7 @@ func ProgressBar(f *sgr.Formatter, value float64, fg, bg sgr.Color) interface{} 
 	return &pbar{
 		value: value,
 		style: string(
-			sgr.NewStyle(sgr.FG(fg), sgr.BG(bg)),
+			f.NewStyle(sgr.FG(fg), sgr.BG(bg)),
 		),
 	}
 }

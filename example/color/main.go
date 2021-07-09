@@ -20,12 +20,12 @@ func main() {
 
 func printRow(f *sgr.Formatter, bg sgr.Color) {
 	for i := sgr.Black; i <= sgr.White; i++ {
-		style := sgr.NewStyle(sgr.FG(i), sgr.BG(bg))
+		style := f.NewStyle(sgr.FG(i), sgr.BG(bg))
 
 		fmt.Printf("%s", f.Style(style, "XX"))
 	}
 	for i := sgr.Gray; i <= sgr.BrightWhite; i++ {
-		style := sgr.NewStyle(sgr.FG(i), sgr.BG(bg))
+		style := f.NewStyle(sgr.FG(i), sgr.BG(bg))
 
 		fmt.Printf("%s", f.Style(style, "XX"))
 	}
