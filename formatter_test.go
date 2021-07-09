@@ -49,7 +49,7 @@ func BenchmarkFormatter_Style_ansi(b *testing.B) {
 
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
-		myStyle := sgr.NewStyle(sgr.Bold(), sgr.Blink(), sgr.FG(sgr.Blue))
+		myStyle := f.NewStyle(sgr.Bold, sgr.Blink, sgr.FG(sgr.Blue))
 		fmt.Fprintf(w, "Hello, %s\n", f.Style(myStyle, "world!"))
 	}
 }
@@ -60,7 +60,7 @@ func BenchmarkFormatter_Style_dumb(b *testing.B) {
 
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
-		myStyle := sgr.NewStyle(sgr.Bold(), sgr.Blink(), sgr.FG(sgr.Blue))
+		myStyle := f.NewStyle(sgr.Bold, sgr.Blink, sgr.FG(sgr.Blue))
 		fmt.Fprintf(w, "Hello, %s\n", f.Style(myStyle, "world!"))
 	}
 }
@@ -100,16 +100,46 @@ func ExampleFormatter_Boldf_badverb() {
 	// Found %!d(format string=%d) items.
 }
 
+func ExampleFormatter_ColorDepth_nil() {
+	// It is safe to call the method ColorDepth on a nil Formatter.
+	f := (*sgr.Formatter)(nil)
+	fmt.Printf("Color depth: %d", f.ColorDepth())
+
+	// Output:
+	// Color depth: 0
+}
+
 func ExampleFormatter_Style() {
 	// Force the use of ANSI escape sequences
 	f := sgr.NewFormatterWithANSI("")
 
 	// Create our fancy, fancy style.
-	myStyle := sgr.NewStyle(sgr.Bold(), sgr.Blink(), sgr.FG(sgr.Blue))
+	myStyle := f.NewStyle(sgr.Bold, sgr.Blink, sgr.FG(sgr.Blue))
 	// And print something.
 	fmt.Printf("%#v\n",
 		fmt.Sprintf("Hello, %s\n", f.Style(myStyle, "world!")))
 
 	// Output:
 	// "Hello, \x1b[1;5;34mworld!\x1b[0m\n"
+}
+
+func TestNewFormatterWithANSI(t *testing.T) {
+	cases := []struct {
+		name       string
+		colorDepth int
+	}{
+		{"test-m", 1},
+		{"test-256color", 8},
+		{"test-truecolor", 24},
+		{"test", 4},
+	}
+
+	for _, v := range cases {
+		t.Run(v.name, func(t *testing.T) {
+			f := sgr.NewFormatterWithANSI(v.name)
+			if depth := f.ColorDepth(); depth != v.colorDepth {
+				t.Errorf("wrong color depth: got %d, want %d", depth, v.colorDepth)
+			}
+		})
+	}
 }

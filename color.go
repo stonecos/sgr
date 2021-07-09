@@ -17,7 +17,7 @@ const (
 	White
 	Default Color = 9
 
-	Gray      Color = 81 + iota // Also known as bright black
+	Gray      Color = 51 + iota // Also known as bright black
 	BrightRed                   // Also known as pink
 	BrightGreen
 	BrightYellow

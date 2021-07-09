@@ -91,15 +91,15 @@ func ExampleFormatter_Bold_badverb() {
 }
 
 func ExampleStyle() {
-	s := sgr.NewStyle(sgr.Bold(), sgr.FG(sgr.Green), sgr.BG(sgr.Yellow))
-
 	// In this case, stdout does not support ANSI escape sequences
 	f := sgr.NewFormatter()
+	s := f.NewStyle(sgr.Bold, sgr.FG(sgr.Green), sgr.BG(sgr.Yellow))
 	fmt.Printf("%#v\n",
 		fmt.Sprintf("Hello, %s!\n", f.Style(s, "world")))
 
 	// Force the use of ANSI escape sequences
 	f = sgr.NewFormatterWithANSI("")
+	s = f.NewStyle(sgr.Bold, sgr.FG(sgr.Green), sgr.BG(sgr.Yellow))
 	fmt.Printf("%#v\n",
 		fmt.Sprintf("Hello, %s!\n", f.Style(s, "world")))
 

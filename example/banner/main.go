@@ -12,7 +12,7 @@ import (
 func main() {
 	f := sgr.NewFormatter()
 
-	italic := f.NewStyle(sgr.Italic())
+	italic := f.NewStyle(sgr.Italic)
 	fmt.Println(f.Bold("sgr:"), "formatters to write ANSI escape sequences")
 	fmt.Println("that can", f.Style(italic, "format"), "and",
 		colorize(f, "colorize", sgr.Red, sgr.White), "text.")
@@ -51,7 +51,7 @@ func printRow(f *sgr.Formatter, name string, color sgr.Color) {
 
 	fg := f.NewStyle(sgr.FG(color))
 	bg := f.NewStyle(sgr.BG(color))
-	bold := f.NewStyle(sgr.Bold(), sgr.FG(color))
+	bold := f.NewStyle(sgr.Bold, sgr.FG(color))
 
 	fmt.Printf("%-8s%s %s\n", f.Style(fg, name), f.Style(bg, spaces), f.Style(bold, name))
 }
