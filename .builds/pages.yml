@@ -4,7 +4,7 @@ packages:
     - nixos.git
     - nixos.termtosvg
 secrets:
-  - 9853f30c-f288-4c16-bde4-9614105439eb
+  - 22dee007-9353-4468-89ad-8d1fe5066ca7
 sources:
   - git@git.sr.ht:~rj/srht-pages
 tasks:

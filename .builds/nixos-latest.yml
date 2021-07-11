@@ -4,8 +4,6 @@ packages:
     - nixos.golangci-lint
     - nixos.podman
     - nixos.jq
-secrets:
-  - 9853f30c-f288-4c16-bde4-9614105439eb
 tasks:
   - build: |
       cd sgr
