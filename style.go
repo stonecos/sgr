@@ -152,7 +152,7 @@ func FG(clr Color) StyleOption {
 
 // FG8 creates a StyleOption that will set the foreground color to one of the
 // colors in the 8-bit palette.
-func FG8(index uint8) StyleOption {
+func FG8(index PaletteColor) StyleOption {
 	return 0x80 | (StyleOption(index) << 8)
 }
 
@@ -172,7 +172,7 @@ func BG(clr Color) StyleOption {
 
 // BG8 creates a StyleOption that will set the background color to one of the
 // colors in the 8-bit palette.
-func BG8(index uint8) StyleOption {
+func BG8(index PaletteColor) StyleOption {
 	return 0x81 | StyleOption(index)<<8
 }
 

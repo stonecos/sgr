@@ -1,7 +1,9 @@
 package sgr
 
-// Color represents a color that can be used to set the foreground or
-// background color for text.
+import "git.sr.ht/~rj/sgr/internal/palette"
+
+// Color represents a 4-bit "standard" color from the ANSI specification.
+// The color can be used to set the foreground or background color for text.
 type Color uint8
 
 // The following colors are the standard color provided by the ANSI
@@ -26,3 +28,11 @@ const (
 	BrightCyan
 	BrightWhite
 )
+
+// PaletteColor represents an 8-bit color from the ANSI specification.
+// The color can be used to set the foreground or background color for text.
+type PaletteColor uint8
+
+func (c PaletteColor) RGBA() (r, g, b, a uint32) {
+	return palette.Palette[int(c)].RGBA()
+}

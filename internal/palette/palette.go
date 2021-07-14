@@ -1,0 +1,64 @@
+package palette
+
+var (
+	Palette = [0x100]RGB{
+		{0, 0, 0},
+		{192, 0, 0},
+		{0, 192, 0},
+		{192, 192, 0},
+		{0, 0, 192},
+		{192, 0, 192},
+		{0, 192, 192},
+		{192, 192, 192},
+		{128, 128, 128},
+		{255, 0, 0},
+		{0, 255, 0},
+		{255, 255, 0},
+		{0, 0, 255},
+		{255, 0, 255},
+		{0, 255, 255},
+		{255, 255, 255},
+	}
+)
+
+func init() {
+	// Initialize colors from index 16 to 231.  These are a 6x6x6 cubee.
+	for i := 16; i < 232; i++ {
+		r := (i - 16) / 36
+		g := ((i - 16) / 6) % 6
+		b := (i - 16) % 6
+		Palette[i].R = uint8((r * 255) / 5)
+		Palette[i].G = uint8((g * 255) / 5)
+		Palette[i].B = uint8((b * 255) / 5)
+	}
+
+	// Initialize colors from inidex 232 to 255.  These are grays in 24 steps.
+	for i := 0; i < 24; i++ {
+		g := uint8((i * 255) / 23)
+		Palette[i+232] = RGB{g, g, g}
+	}
+}
+
+func FindPaletteColor(r, g, b uint8) int {
+	color := 0
+	dist := calculateDistance(RGB{r, g, b}, RGB{})
+
+	for i := 16; i < 0x100; i++ {
+		newDist := calculateDistance(RGB{r, g, b}, Palette[i])
+		if newDist < dist {
+			color = i
+			dist = newDist
+		}
+	}
+
+	return color
+}
+
+func calculateDistance(a, b RGB) int32 {
+	return sq(a.R, b.R) + sq(a.G, b.G) + sq(a.B, b.B)
+}
+
+func sq(a, b uint8) int32 {
+	delta := int32(a) - int32(b)
+	return delta * delta
+}
