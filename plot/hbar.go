@@ -25,29 +25,25 @@ func HorizontalBar(f *sgr.Formatter, value float64, color sgr.Color) interface{}
 
 	// We can use full block (U+2588) to print, but that also imposes a
 	// requirement for unicode support.  Unicode support is very likely,
-	// but still an additional req(uirement.  Handle printing entirely
+	// but still an additional requirement.  Handle printing entirely
 	// by manipulating the foreground and background colors.
 
-	if color == sgr.Default {
+	if color == sgr.Default || f.ColorDepth() <= 1 {
 		return &hbar{
 			value: value,
-			style: string(
-				f.NewStyle(sgr.Reverse),
-			),
+			style: f.NewStyle(sgr.Reverse),
 		}
 	}
 
 	return &hbar{
 		value: value,
-		style: string(
-			f.NewStyle(sgr.FG(color), sgr.BG(color)),
-		),
+		style: f.NewStyle(sgr.FG(color), sgr.BG(color)),
 	}
 }
 
 type hbar struct {
 	value float64
-	style string
+	style sgr.Style
 }
 
 func (hb *hbar) Format(f fmt.State, v rune) {
@@ -71,8 +67,8 @@ func (hb *hbar) Format(f fmt.State, v rune) {
 
 	// Note: All of the following write to the internal buffer that is part
 	// of fmt.State.  No need to check for errors.
-	if hb.style != "" {
-		_, _ = io.WriteString(f, hb.style)
+	if len(hb.style) > 0 {
+		_, _ = f.Write(hb.style)
 		pad.WriteSpaces(f, midpoint)
 		_, _ = io.WriteString(f, "\x1b[0m" /* reset */)
 		pad.WriteSpaces(f, width-midpoint)

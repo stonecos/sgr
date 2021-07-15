@@ -25,15 +25,13 @@ func ProgressBar(f *sgr.Formatter, value float64, fg, bg sgr.Color) interface{} 
 
 	return &pbar{
 		value: value,
-		style: string(
-			f.NewStyle(sgr.FG(fg), sgr.BG(bg)),
-		),
+		style: f.NewStyle(sgr.FG(fg), sgr.BG(bg)),
 	}
 }
 
 type pbar struct {
 	value float64
-	style string
+	style sgr.Style
 }
 
 func (pb *pbar) Format(f fmt.State, v rune) {
@@ -57,15 +55,15 @@ func (pb *pbar) Format(f fmt.State, v rune) {
 
 	// Note: All of the following write to the internal buffer that is part
 	// of fmt.State.  No need to check for errors.
-	if pb.style != "" {
-		_, _ = io.WriteString(f, pb.style)
+	if len(pb.style) > 0 {
+		_, _ = f.Write(pb.style)
 	}
 	if midpoint > 1 {
 		pad.WritePadding(f, midpoint-1, "================")
 		_, _ = io.WriteString(f, ">")
 	}
 	pad.WriteSpaces(f, width-midpoint)
-	if pb.style != "" {
+	if len(pb.style) > 0 {
 		_, _ = io.WriteString(f, "\x1b[0m" /* reset */)
 	}
 }
