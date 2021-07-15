@@ -33,11 +33,11 @@ func (f *Formatter) NewStyle(ops ...StyleOption) Style {
 		if len(ops) == 0 {
 			return nil
 		}
+	} else if f.colorDepth <= 4 {
+		ops = filterColorOptionsTo4(ops)
 	} else if f.colorDepth <= 8 {
 		ops = filterColorOptionsTo8(ops)
 	}
-
-	// TODO:  Filter 24-bit and 8-bit colors when not supported
 
 	sb := make([]byte, 0, 16)
 
@@ -77,6 +77,46 @@ func removeColorOptions(ops []StyleOption) []StyleOption {
 
 func isColorOption(op uint8) bool {
 	return (op >= 30 && op <= 49) || (op >= 90 && op <= 107) || (op&0x80) != 0
+}
+
+func filterColorOptionsTo4(ops []StyleOption) []StyleOption {
+	for i, v := range ops {
+		switch v & 0xFF {
+		case 0x80:
+			clr := int((v >> 8) & 0xff)
+			if clr > 15 {
+				rgb := palette.Palette[clr]
+				clr = palette.FindSimpleColor(rgb.R, rgb.G, rgb.B)
+			}
+			ops[i] = FG(adjustSimpleColor(clr))
+		case 0x81:
+			clr := int((v >> 8) & 0xff)
+			if clr > 15 {
+				rgb := palette.Palette[clr]
+				clr = palette.FindSimpleColor(rgb.R, rgb.G, rgb.B)
+			}
+			ops[i] = BG(adjustSimpleColor(clr))
+		case 0x82:
+			r := uint8(v >> 8)
+			g := uint8(v >> 16)
+			b := uint8(v >> 24)
+			ops[i] = FG(adjustSimpleColor(palette.FindSimpleColor(r, g, b)))
+		case 0x83:
+			r := uint8(v >> 8)
+			g := uint8(v >> 16)
+			b := uint8(v >> 24)
+			ops[i] = BG(adjustSimpleColor(palette.FindSimpleColor(r, g, b)))
+		}
+	}
+
+	return ops
+}
+
+func adjustSimpleColor(clr int) Color {
+	if clr >= 8 {
+		clr = clr + int(Gray) - 8
+	}
+	return Color(clr)
 }
 
 func filterColorOptionsTo8(ops []StyleOption) []StyleOption {

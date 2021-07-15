@@ -1,12 +1,31 @@
 package palette_test
 
 import (
-	"fmt"
 	"testing"
 
 	"git.sr.ht/~rj/sgr/internal/palette"
 	"gitlab.com/stone.code/catch"
 )
+
+func TestFindSimpleColor(t *testing.T) {
+	cases := []struct {
+		r, g, b uint8
+		out     int
+	}{
+		{0, 0, 0, 0},
+		{255, 255, 255, 15},
+		{255, 0, 0, 9},
+		{0, 255, 0, 10},
+		{0, 0, 255, 12},
+	}
+
+	for _, v := range cases {
+		t.Run(palette.RGB{v.r, v.g, v.b}.String(), func(t *testing.T) {
+			ndx := palette.FindSimpleColor(v.r, v.g, v.b)
+			catch.CheckEqual(t, ndx, v.out)
+		})
+	}
+}
 
 func TestFindPaletteColor(t *testing.T) {
 	cases := []struct {
@@ -22,7 +41,7 @@ func TestFindPaletteColor(t *testing.T) {
 	}
 
 	for _, v := range cases {
-		t.Run(fmt.Sprintf("%#v", v), func(t *testing.T) {
+		t.Run(palette.RGB{v.r, v.g, v.b}.String(), func(t *testing.T) {
 			ndx := palette.FindPaletteColor(v.r, v.g, v.b)
 			catch.CheckEqual(t, ndx, v.out)
 		})

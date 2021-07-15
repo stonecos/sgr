@@ -39,6 +39,21 @@ func init() {
 	}
 }
 
+func FindSimpleColor(r, g, b uint8) int {
+	color := 0
+	dist := calculateDistance(RGB{r, g, b}, RGB{})
+
+	for i := 1; i < 16; i++ {
+		newDist := calculateDistance(RGB{r, g, b}, Palette[i])
+		if newDist < dist {
+			color = i
+			dist = newDist
+		}
+	}
+
+	return color
+}
+
 func FindPaletteColor(r, g, b uint8) int {
 	color := 16
 	dist := calculateDistance(RGB{r, g, b}, RGB{})
