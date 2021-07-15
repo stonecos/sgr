@@ -40,10 +40,14 @@ func init() {
 }
 
 func FindPaletteColor(r, g, b uint8) int {
-	color := 0
+	color := 16
 	dist := calculateDistance(RGB{r, g, b}, RGB{})
 
-	for i := 16; i < 0x100; i++ {
+	// Avoid using the first 16 colors from the palette.  Terminals
+	// disagree about the exact RGB for those colors, and the values in the
+	// palette are just approximations.
+
+	for i := 17; i < 0x100; i++ {
 		newDist := calculateDistance(RGB{r, g, b}, Palette[i])
 		if newDist < dist {
 			color = i

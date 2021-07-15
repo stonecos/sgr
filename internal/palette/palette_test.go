@@ -5,6 +5,7 @@ import (
 	"testing"
 
 	"git.sr.ht/~rj/sgr/internal/palette"
+	"gitlab.com/stone.code/catch"
 )
 
 func TestFindPaletteColor(t *testing.T) {
@@ -12,7 +13,7 @@ func TestFindPaletteColor(t *testing.T) {
 		r, g, b uint8
 		out     int
 	}{
-		{0, 0, 0, 0},
+		{0, 0, 0, 16},
 		{255, 255, 255, 231},
 		{0, 0, 255 / 5, 17},
 		{255 / 5, 0, 0, 16 + 36},
@@ -23,9 +24,7 @@ func TestFindPaletteColor(t *testing.T) {
 	for _, v := range cases {
 		t.Run(fmt.Sprintf("%#v", v), func(t *testing.T) {
 			ndx := palette.FindPaletteColor(v.r, v.g, v.b)
-			if ndx != v.out {
-				t.Errorf("wrong palette index: want %d: got %d", v.out, ndx)
-			}
+			catch.CheckEqual(t, ndx, v.out)
 		})
 	}
 }

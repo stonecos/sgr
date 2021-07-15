@@ -1,5 +1,7 @@
 package sgr
 
+import "git.sr.ht/~rj/sgr/internal/palette"
+
 // Style represents a set of display attributes to use when printing text.
 // A style can combine attributes such as whether the text is bold or dimmed,
 // as well as setting foreground and background colors.
@@ -31,6 +33,8 @@ func (f *Formatter) NewStyle(ops ...StyleOption) Style {
 		if len(ops) == 0 {
 			return nil
 		}
+	} else if f.colorDepth <= 8 {
+		ops = filterColorOptionsTo8(ops)
 	}
 
 	// TODO:  Filter 24-bit and 8-bit colors when not supported
@@ -73,6 +77,25 @@ func removeColorOptions(ops []StyleOption) []StyleOption {
 
 func isColorOption(op uint8) bool {
 	return (op >= 30 && op <= 49) || (op >= 90 && op <= 107) || (op&0x80) != 0
+}
+
+func filterColorOptionsTo8(ops []StyleOption) []StyleOption {
+	for i, v := range ops {
+		switch v & 0xFF {
+		case 0x82:
+			r := uint8(v >> 8)
+			g := uint8(v >> 16)
+			b := uint8(v >> 24)
+			ops[i] = FG8(PaletteColor(palette.FindPaletteColor(r, g, b)))
+		case 0x83:
+			r := uint8(v >> 8)
+			g := uint8(v >> 16)
+			b := uint8(v >> 24)
+			ops[i] = BG8(PaletteColor(palette.FindPaletteColor(r, g, b)))
+		}
+	}
+
+	return ops
 }
 
 func writeCommands(sb []byte, op StyleOption) []byte {
