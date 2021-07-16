@@ -101,6 +101,17 @@ func ExampleFormatter_Boldf_badverb() {
 	// Found %!d(format string=%d) items.
 }
 
+func ExampleFormatter_Boldf_badwidth() {
+	// Force the use of ANSI escape sequences
+	f := sgr.NewFormatterWithANSI("")
+	// Oops.  Width isn't supported.
+	fmt.Printf("%#v\n",
+		fmt.Sprintf("Found %20s items.", f.Boldf("%d", 42)))
+
+	// Output:
+	// "Found \x1b[1m%!(BADWIDTH)42\x1b[0m items."
+}
+
 func ExampleFormatter_ColorDepth_nil() {
 	// It is safe to call the method ColorDepth on a nil Formatter.
 	f := (*sgr.Formatter)(nil)

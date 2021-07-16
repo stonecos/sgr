@@ -192,17 +192,12 @@ func (s *formatter) Format(f fmt.State, v rune) {
 		return
 	}
 
-	if _, ok := f.Width(); ok {
-		panic("width specifier not supported")
-	}
-
-	if _, ok := f.Precision(); ok {
-		panic("precision specifier not supported")
-	}
-
-	// Using Fprint to take advantage of internal optimizations that avoid
-	// converting the string to a byte slice for printing.
 	f.Write(s.prefix)
+	if _, ok := f.Width(); ok {
+		_, _ = io.WriteString(f, "%!(BADWIDTH)")
+	} else if _, ok = f.Precision(); ok {
+		_, _ = io.WriteString(f, "%!(BADPREC)")
+	}
 	fmt.Fprintf(f, s.format, s.args...)
 	f.Write(sgrReset)
 }
