@@ -103,7 +103,7 @@ func (f *Formatter) Boldf(format string, a ...interface{}) interface{} {
 		return fmt.Sprintf(format, a...)
 	}
 
-	return formatter{
+	return &formatter{
 		prefix: sgrBold,
 		format: format,
 		args:   a,
@@ -117,7 +117,7 @@ func (f *Formatter) Dimf(format string, a ...interface{}) interface{} {
 		return fmt.Sprintf(format, a...)
 	}
 
-	return formatter{
+	return &formatter{
 		prefix: sgrDim,
 		format: format,
 		args:   a,
@@ -131,7 +131,7 @@ func (f *Formatter) Redf(format string, a ...interface{}) interface{} {
 		return fmt.Sprintf(format, a...)
 	}
 
-	return formatter{
+	return &formatter{
 		prefix: sgrRedFG,
 		format: format,
 		args:   a,
@@ -145,7 +145,7 @@ func (f *Formatter) Greenf(format string, a ...interface{}) interface{} {
 		return fmt.Sprintf(format, a...)
 	}
 
-	return formatter{
+	return &formatter{
 		prefix: sgrGreenFG,
 		format: format,
 		args:   a,
@@ -159,7 +159,7 @@ func (f *Formatter) Style(style Style, format string, a ...interface{}) interfac
 		return fmt.Sprintf(format, a...)
 	}
 
-	return formatter{
+	return &formatter{
 		prefix: []byte(style),
 		format: format,
 		args:   a,
@@ -172,7 +172,7 @@ type formatter struct {
 	args   []interface{}
 }
 
-func (s formatter) Format(f fmt.State, v rune) {
+func (s *formatter) Format(f fmt.State, v rune) {
 	if len(s.args) == 0 {
 		format(
 			f,
