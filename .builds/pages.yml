@@ -14,6 +14,11 @@ tasks:
       cd sgr
       go test -coverprofile=cover.out ./...
       go tool cover -html=cover.out -o=../srht-pages/sgr/cover.html
+  - coverbadge: |
+      go install gitlab.com/stone.code/badger@v0.6.0
+      cd sgr
+      COVERAGE=`go tool cover -func=cover.out | awk '/total/ {print $3}'`
+      ~/go/bin/badger coverage -o=../srht-pages/sgr/coverage.svg $COVERAGE
   - banner: |
       cd sgr
       termtosvg /tmp/sgr-banner -g 80x12 --still-frames --command "go run example/banner/main.go"

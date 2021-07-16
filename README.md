@@ -2,6 +2,7 @@
 
 [![Go Reference](https://pkg.go.dev/badge/git.sr.ht/~rj/sgr.svg)](https://pkg.go.dev/git.sr.ht/~rj/sgr)
 [![builds.sr.ht status](https://builds.sr.ht/~rj/sgr.svg)](https://builds.sr.ht/~rj/sgr?)
+[![Coverage badge](https://rj.srht.site/sgr/coverage.svg)](https://rj.srht.site/sgr/cover.html)
 
 Package sgr provides formatters to write ANSI escape sequences that can format and colorize text.
 
