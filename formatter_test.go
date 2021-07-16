@@ -6,6 +6,7 @@ import (
 	"testing"
 
 	"git.sr.ht/~rj/sgr"
+	"gitlab.com/stone.code/catch"
 )
 
 func BenchmarkNewFormatter(b *testing.B) {
@@ -142,4 +143,28 @@ func TestNewFormatterWithANSI(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestFormatter_Dimf(t *testing.T) {
+	f := sgr.NewFormatterWithANSI("")
+	catch.CheckEqual(t, fmt.Sprintf("a%sd", f.Dimf("b%c", 'c')), "a\x1b[2mbc\x1b[0md")
+
+	f = nil
+	catch.CheckEqual(t, fmt.Sprintf("a%sd", f.Dimf("b%c", 'c')), "abcd")
+}
+
+func TestFormatter_Redf(t *testing.T) {
+	f := sgr.NewFormatterWithANSI("")
+	catch.CheckEqual(t, fmt.Sprintf("a%sd", f.Redf("b%c", 'c')), "a\x1b[31mbc\x1b[0md")
+
+	f = nil
+	catch.CheckEqual(t, fmt.Sprintf("a%sd", f.Redf("b%c", 'c')), "abcd")
+}
+
+func TestFormatter_Greenf(t *testing.T) {
+	f := sgr.NewFormatterWithANSI("")
+	catch.CheckEqual(t, fmt.Sprintf("a%sd", f.Greenf("b%c", 'c')), "a\x1b[32mbc\x1b[0md")
+
+	f = nil
+	catch.CheckEqual(t, fmt.Sprintf("a%sd", f.Greenf("b%c", 'c')), "abcd")
 }
