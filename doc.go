@@ -14,7 +14,7 @@
 //
 // Printing
 //
-// User calls to functions and methods in this package do not result in any
+// Calls to functions and methods in this package do not directly result in any
 // io.  To get the colorized text, the return values of certain methods must
 // be printed using package fmt.
 //

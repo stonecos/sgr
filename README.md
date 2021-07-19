@@ -18,13 +18,13 @@ The package can be installed from the command line using the [go](https://golang
 
 Package documentation and examples are on [Go Reference](https://pkg.go.dev/git.sr.ht/~rj/sgr).
 
-As a small introduction, the following snippet prints to the console using some bold text.  You can experiment with the snippet on the [go playground](https://play.golang.org/p/Ur90lhg0heE).
+As a small introduction, the following snippet prints to the console using some bold text.  You can experiment with the snippet on the [go playground](https://play.golang.org/p/U9Hru3lvDYw).
 
 ```go
 func main() {
 	// The formatter is responsible for deciding when and what escape
 	// codes to use.
-	f := sgr.NewFormatter()
+	f := sgr.NewFormatter("")
 
 	// Print some text with bold.
 	fmt.Println("Hello,", f.Bold("world!"))
@@ -39,7 +39,9 @@ Discussions occur using the [mailing list](https://lists.sr.ht/~rj/sgr).  The ma
 
 ### Scope
 
-This packages does not aim to support a complete list of SGR escape codes, either for all possible terminals or even as defined in the standard.  The supported codes should be widely portable across many terminals.
+This packages does not aim to support a complete list of SGR escape codes, either for all possible terminals or even as defined in the standard.  The supported codes should be widely portable across many terminals and operating systems.
+
+*Windows*:  Terminals on windows will increasingly support ANSI escape sequences, but current support may be uneven.  The legacy API for setting text attributes has been, if not deprecated, discouraged.  Therefore, direct support for the legacy API is not planned.  If older terminials must be supported, then [go-colorable](https://pkg.go.dev/github.com/mattn/go-colorable#EnableColorsStdout) can be used.
 
 ## Related Projects
 
