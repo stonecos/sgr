@@ -14,11 +14,12 @@ tasks:
       cd sgr
       go test -coverprofile=cover.out ./...
       go tool cover -html=cover.out -o=../srht-pages/sgr/cover.html
-  - coverbadge: |
+  - badges: |
       go install gitlab.com/stone.code/badger@v0.6.0
       cd sgr
       COVERAGE=`go tool cover -func=cover.out | awk '/total/ {print $3}'`
       ~/go/bin/badger coverage -o=../srht-pages/sgr/coverage.svg $COVERAGE
+      ~/go/bin/badger text -o=../srht-pages/sgr/version.svg Version "$(git describe --abbrev=0)"
   - banner: |
       cd sgr
       termtosvg /tmp/sgr-banner -g 80x12 --still-frames --command "go run example/banner/main.go"
@@ -26,7 +27,7 @@ tasks:
       mv /tmp/sgr-banner/$FILENAME ../srht-pages/sgr/banner.svg
   - publish: |
       cd sgr
-      export DESCRIBE=`git describe`
+      DESCRIBE=`git describe`
       cd ../srht-pages
       git add sgr/*
       if [[ ! -z $(git diff --cached --name-only) ]]; then
@@ -34,4 +35,10 @@ tasks:
         git config user.email ""
         git commit -m "Publish from sgr-${DESCRIBE}"
         GIT_SSH_COMMAND="ssh -o StrictHostKeyChecking=no" git push 
+      fi;
+  - ontag: |
+      cd sgr
+      if [[ ! -z $(git describe --exact) ]]; then
+        DESCRIBE=`git describe`
+        curl https://proxy.golang.org/git.sr.ht/~rj/sgr/@v/${DESCRIBE}.info
       fi;
