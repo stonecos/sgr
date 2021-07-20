@@ -26,4 +26,21 @@
 // the returned value must still be printed using either %v or %s.  However,
 // no options are supported.  To control options such as width and precision,
 // use the format string passed to Formatter.Boldf
+//
+// Environment Variables
+//
+// Selection of the correct formatter depends on several environment variables.
+// Primarily, package sgr checks the value of TERM to see if any color space
+// attributes are present.  ANSI compatibility is always assumed, but the color
+// depth will be adjusted.  However, if TERM is equal to 'dumb', then all
+// formatting will be suppressed.
+//
+// Some terminals use COLORTERM to advertise 24-bit capability.  If COLORTERM
+// is equal to 'truecolor' or '24bit', then the formatter will support a 24-bit
+// color depth.
+//
+// Finally, if the environment variable NO_COLOR is present, no matter its
+// value, the color depth will be 1-bit.  This does not disable all formatting,
+// so text attributes such as bold and italic are still possible, but all
+// colors will be suppressed.
 package sgr

@@ -9,7 +9,7 @@ import (
 
 func ExampleHorizontalBar() {
 	// A SGR formatter that forces ANSI escape sequences.
-	f := sgr.NewFormatterWithANSI("")
+	f := sgr.NewFormatterWithANSI()
 
 	for i := 0; i <= 5; i++ {
 		v := float64(i) * 0.2

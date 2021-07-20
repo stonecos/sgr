@@ -17,7 +17,7 @@ func BenchmarkNewFormatter(b *testing.B) {
 
 func BenchmarkFormatter_Boldf_ansi(b *testing.B) {
 	w := ioutil.Discard
-	f := sgr.NewFormatterWithANSI("")
+	f := sgr.NewFormatterWithANSI()
 
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
@@ -46,7 +46,7 @@ func BenchmarkFormatter_Boldf_none(b *testing.B) {
 
 func BenchmarkFormatter_Style_ansi(b *testing.B) {
 	w := ioutil.Discard
-	f := sgr.NewFormatterWithANSI("")
+	f := sgr.NewFormatterWithANSI()
 
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
@@ -82,7 +82,7 @@ func ExampleFormatter_Boldf() {
 		fmt.Sprintf("Found %s items.\n", f.Boldf("%d", 42)))
 
 	// Force the use of ANSI escape sequences
-	f = sgr.NewFormatterWithANSI("")
+	f = sgr.NewFormatterWithANSI()
 	fmt.Printf("%#v\n",
 		fmt.Sprintf("Found %s items.\n", f.Boldf("%d", 42)))
 
@@ -93,7 +93,7 @@ func ExampleFormatter_Boldf() {
 
 func ExampleFormatter_Boldf_badverb() {
 	// Force the use of ANSI escape sequences
-	f := sgr.NewFormatterWithANSI("")
+	f := sgr.NewFormatterWithANSI()
 	// Oops.  Wrong verb used.
 	fmt.Printf("Found %d items.\n", f.Boldf("%d", 42))
 
@@ -103,7 +103,7 @@ func ExampleFormatter_Boldf_badverb() {
 
 func ExampleFormatter_Boldf_badwidth() {
 	// Force the use of ANSI escape sequences
-	f := sgr.NewFormatterWithANSI("")
+	f := sgr.NewFormatterWithANSI()
 	// Oops.  Width isn't supported.
 	fmt.Printf("%#v\n",
 		fmt.Sprintf("Found %20s items.", f.Boldf("%d", 42)))
@@ -123,7 +123,7 @@ func ExampleFormatter_ColorDepth_nil() {
 
 func ExampleFormatter_Style() {
 	// Force the use of ANSI escape sequences
-	f := sgr.NewFormatterWithANSI("")
+	f := sgr.NewFormatterWithANSI()
 
 	// Create our fancy, fancy style.
 	myStyle := f.NewStyle(sgr.Bold, sgr.Blink, sgr.FG(sgr.Blue))
@@ -148,7 +148,7 @@ func TestNewFormatterWithANSI(t *testing.T) {
 
 	for _, v := range cases {
 		t.Run(v.name, func(t *testing.T) {
-			f := sgr.NewFormatterWithANSI(v.name)
+			f := sgr.NewFormatterForTerm(v.name)
 			if depth := f.ColorDepth(); depth != v.colorDepth {
 				t.Errorf("wrong color depth: got %d, want %d", depth, v.colorDepth)
 			}
@@ -157,7 +157,7 @@ func TestNewFormatterWithANSI(t *testing.T) {
 }
 
 func TestFormatter_Dimf(t *testing.T) {
-	f := sgr.NewFormatterWithANSI("")
+	f := sgr.NewFormatterWithANSI()
 	catch.CheckEqual(t, fmt.Sprintf("a%sd", f.Dimf("b%c", 'c')), "a\x1b[2mbc\x1b[0md")
 
 	f = nil
@@ -165,7 +165,7 @@ func TestFormatter_Dimf(t *testing.T) {
 }
 
 func TestFormatter_Redf(t *testing.T) {
-	f := sgr.NewFormatterWithANSI("")
+	f := sgr.NewFormatterWithANSI()
 	catch.CheckEqual(t, fmt.Sprintf("a%sd", f.Redf("b%c", 'c')), "a\x1b[31mbc\x1b[0md")
 
 	f = nil
@@ -173,7 +173,7 @@ func TestFormatter_Redf(t *testing.T) {
 }
 
 func TestFormatter_Greenf(t *testing.T) {
-	f := sgr.NewFormatterWithANSI("")
+	f := sgr.NewFormatterWithANSI()
 	catch.CheckEqual(t, fmt.Sprintf("a%sd", f.Greenf("b%c", 'c')), "a\x1b[32mbc\x1b[0md")
 
 	f = nil

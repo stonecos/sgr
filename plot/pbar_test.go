@@ -8,8 +8,8 @@ import (
 )
 
 func ExampleProgressBar() {
-	// A SGR formatter that disables ANSI escape sequences.
-	f := sgr.NewFormatterWithANSI("")
+	// A SGR formatter that forces ANSI escape sequences.
+	f := sgr.NewFormatterWithANSI()
 
 	for i := 0; i <= 5; i++ {
 		v := float64(i) * 0.2

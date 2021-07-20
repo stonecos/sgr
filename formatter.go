@@ -54,7 +54,11 @@ func NewFormatterForFile(file *os.File) *Formatter {
 		return &monoFormatter
 	}
 
-	return NewFormatterWithANSI(term)
+	if colorterm := os.Getenv("COLORTERM"); colorterm == "truecolor" || colorterm == "24bit" {
+		return &truecolorFormatter
+	}
+
+	return NewFormatterForTerm(term)
 }
 
 // NewFormatterForWriter returns a formatter suitable for use with
@@ -68,10 +72,9 @@ func NewFormatterForWriter(w io.Writer) *Formatter {
 	return NewFormatterForFile(file)
 }
 
-// NewFormatterWithANSI returns a formatter that will always use ANSI escape
-// sequences.  This function exists for testing, and should not be used in
-// normal code.
-func NewFormatterWithANSI(term string) *Formatter {
+// NewFormatterForTerm returns a formatter with the correct color depth based
+// on the terminal identification string.
+func NewFormatterForTerm(term string) *Formatter {
 	if strings.HasSuffix(term, "-m") {
 		return &monoFormatter
 	}
@@ -80,10 +83,17 @@ func NewFormatterWithANSI(term string) *Formatter {
 		return &paletteFormatter
 	}
 
-	if strings.HasSuffix(term, "-truecolor") {
+	if strings.HasSuffix(term, "-truecolor") || strings.HasSuffix(term, "-24bit") {
 		return &truecolorFormatter
 	}
 
+	return &defaultFormatter
+}
+
+// NewFormatterWithANSI returns a formatter that will always use ANSI escape
+// sequences.  This function exists for testing, and should not be used in
+// normal code.
+func NewFormatterWithANSI() *Formatter {
 	return &defaultFormatter
 }
 

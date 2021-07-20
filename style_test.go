@@ -9,7 +9,7 @@ import (
 )
 
 func BenchmarkNewStyle_Bold(b *testing.B) {
-	f := sgr.NewFormatterWithANSI("")
+	f := sgr.NewFormatterWithANSI()
 
 	for i := 0; i < b.N; i++ {
 		_ = f.NewStyle(sgr.Bold)
@@ -17,7 +17,7 @@ func BenchmarkNewStyle_Bold(b *testing.B) {
 }
 
 func BenchmarkNewStyle_FG(b *testing.B) {
-	f := sgr.NewFormatterWithANSI("")
+	f := sgr.NewFormatterWithANSI()
 
 	for i := 0; i < b.N; i++ {
 		_ = f.NewStyle(sgr.FG(sgr.Yellow))
@@ -25,7 +25,7 @@ func BenchmarkNewStyle_FG(b *testing.B) {
 }
 
 func BenchmarkNewStyle(b *testing.B) {
-	f := sgr.NewFormatterWithANSI("")
+	f := sgr.NewFormatterWithANSI()
 
 	for i := 0; i < b.N; i++ {
 		_ = f.NewStyle(sgr.Bold, sgr.Italic, sgr.FG(sgr.Red), sgr.BG(sgr.Green))
@@ -74,7 +74,7 @@ func TestNewStyle(t *testing.T) {
 		}
 	}
 
-	f := sgr.NewFormatterWithANSI("test-m")
+	f := sgr.NewFormatterForTerm("test-m")
 	catch.RequireEqual(t, f.ColorDepth(), 1)
 	for _, v := range cases {
 		t.Run(fmt.Sprintf("%#v-mono", v.options), func(t *testing.T) {
@@ -83,7 +83,7 @@ func TestNewStyle(t *testing.T) {
 		})
 	}
 
-	f = sgr.NewFormatterWithANSI("test")
+	f = sgr.NewFormatterForTerm("test")
 	catch.RequireEqual(t, f.ColorDepth(), 4)
 	for _, v := range cases {
 		t.Run(fmt.Sprintf("%#v", v.options), func(t *testing.T) {
@@ -91,7 +91,7 @@ func TestNewStyle(t *testing.T) {
 			catch.CheckEqual(t, string(style), v.out4bit)
 		})
 	}
-	f = sgr.NewFormatterWithANSI("test-256color")
+	f = sgr.NewFormatterForTerm("test-256color")
 	catch.RequireEqual(t, f.ColorDepth(), 8)
 	for _, v := range cases {
 		t.Run(fmt.Sprintf("%#v-8bit", v.options), func(t *testing.T) {
@@ -100,7 +100,7 @@ func TestNewStyle(t *testing.T) {
 		})
 	}
 
-	f = sgr.NewFormatterWithANSI("test-truecolor")
+	f = sgr.NewFormatterForTerm("test-truecolor")
 	catch.RequireEqual(t, f.ColorDepth(), 24)
 	for _, v := range cases {
 		t.Run(fmt.Sprintf("%#v-truecolor", v.options), func(t *testing.T) {
