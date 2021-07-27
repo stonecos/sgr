@@ -1,3 +1,5 @@
+// Package palette provides mapping for 24-bit colors to the 8-bit ANSI SGR
+// palette.
 package palette
 
 var (
@@ -39,6 +41,8 @@ func init() {
 	}
 }
 
+// FindSimpleColor matches the r, g, b, color to one of the first 16 entries.
+// The first 16 entries match the colors available in the 4-bit palette.
 func FindSimpleColor(r, g, b uint8) int {
 	color := 0
 	dist := calculateDistance(RGB{r, g, b}, RGB{})
@@ -54,6 +58,9 @@ func FindSimpleColor(r, g, b uint8) int {
 	return color
 }
 
+// FindPaletteColor matches the r, g, b, color to the closest color in the
+// 8-bit palette.  The first 16 colors are not used, as the exact color for
+// those entries are terminal dependent, and matching cannot be guarantted.
 func FindPaletteColor(r, g, b uint8) int {
 	color := 16
 	dist := calculateDistance(RGB{r, g, b}, RGB{})
