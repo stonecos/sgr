@@ -2,7 +2,9 @@ package sgr_test
 
 import (
 	"fmt"
+	"strings"
 	"testing"
+	"testing/quick"
 
 	"git.sr.ht/~rj/sgr"
 	"gitlab.com/stone.code/catch"
@@ -61,6 +63,7 @@ func TestNewStyle(t *testing.T) {
 		{ops(sgr.FG8(15), sgr.BG8(14)), "", "\x1b[97;106m", "\x1b[38;5;15;48;5;14m", ""},
 		{ops(sgr.FG24(192, 193, 194)), "", "\x1b[37m", "\x1b[38;5;249m", "\x1b[38;2;192;193;194m"},
 		{ops(sgr.BG24(128, 127, 129)), "", "\x1b[100m", "\x1b[48;5;244m", "\x1b[48;2;128;127;129m"},
+		{ops(sgr.FG24(1, 9, 10)), "", "\x1b[30m", "\x1b[38;5;233m", "\x1b[38;2;1;9;10m"},
 		{nil, "\x1b[0m", "\x1b[0m", "", ""},
 	}
 
@@ -74,51 +77,89 @@ func TestNewStyle(t *testing.T) {
 		}
 	}
 
-	f := sgr.NewFormatterForTerm("test-m")
-	catch.RequireEqual(t, f.ColorDepth(), 1)
-	for _, v := range cases {
-		t.Run(fmt.Sprintf("%#v-mono", v.options), func(t *testing.T) {
-			style := f.NewStyle(cloneStyleOptions(v.options)...)
-			catch.CheckEqual(t, string(style), v.outMono)
-		})
-	}
+	t.Run("mono", func(t *testing.T) {
+		f := sgr.NewFormatterForTerm("test-m")
+		catch.RequireEqual(t, f.ColorDepth(), 1)
+		for _, v := range cases {
+			t.Run(fmt.Sprintf("%v", v.options), func(t *testing.T) {
+				style := f.NewStyle(cloneStyleOptions(v.options)...)
+				catch.CheckEqual(t, string(style), v.outMono)
+			})
+		}
 
-	f = sgr.NewFormatterForTerm("test")
-	catch.RequireEqual(t, f.ColorDepth(), 4)
-	for _, v := range cases {
-		t.Run(fmt.Sprintf("%#v", v.options), func(t *testing.T) {
-			style := f.NewStyle(cloneStyleOptions(v.options)...)
-			catch.CheckEqual(t, string(style), v.out4bit)
-		})
-	}
-	f = sgr.NewFormatterForTerm("test-256color")
-	catch.RequireEqual(t, f.ColorDepth(), 8)
-	for _, v := range cases {
-		t.Run(fmt.Sprintf("%#v-8bit", v.options), func(t *testing.T) {
-			style := f.NewStyle(cloneStyleOptions(v.options)...)
-			catch.CheckEqual(t, string(style), v.out8bit)
-		})
-	}
+		// Property testing skipped for mono formatter.  If all of the options are
+		// to set colors, then the formatter may return empty slice.
+	})
 
-	f = sgr.NewFormatterForTerm("test-truecolor")
-	catch.RequireEqual(t, f.ColorDepth(), 24)
-	for _, v := range cases {
-		t.Run(fmt.Sprintf("%#v-truecolor", v.options), func(t *testing.T) {
-			style := f.NewStyle(cloneStyleOptions(v.options)...)
-			catch.CheckEqual(t, string(style), v.out24bit)
+	t.Run("4bit", func(t *testing.T) {
+		f := sgr.NewFormatterForTerm("test")
+		catch.RequireEqual(t, f.ColorDepth(), 4)
+		for _, v := range cases {
+			t.Run(fmt.Sprintf("%v", v.options), func(t *testing.T) {
+				style := f.NewStyle(cloneStyleOptions(v.options)...)
+				catch.CheckEqual(t, string(style), v.out4bit)
+			})
+		}
+		t.Run("Property", func(t *testing.T) {
+			testNewStyleProperty(t, f)
 		})
-	}
+	})
 
-	f = nil
-	catch.RequireEqual(t, f.ColorDepth(), 0)
-	for _, v := range cases {
-		t.Run(fmt.Sprintf("%#v-nil", v.options), func(t *testing.T) {
-			style := f.NewStyle(cloneStyleOptions(v.options)...)
-			catch.CheckEqual(t, string(style), "")
+	t.Run("8bit", func(t *testing.T) {
+		f := sgr.NewFormatterForTerm("test-256color")
+		catch.RequireEqual(t, f.ColorDepth(), 8)
+		for _, v := range cases {
+			t.Run(fmt.Sprintf("%v-8bit", v.options), func(t *testing.T) {
+				style := f.NewStyle(cloneStyleOptions(v.options)...)
+				catch.CheckEqual(t, string(style), v.out8bit)
+			})
+		}
+		t.Run("Property", func(t *testing.T) {
+			testNewStyleProperty(t, f)
 		})
-	}
+	})
+
+	t.Run("24bit", func(t *testing.T) {
+		f := sgr.NewFormatterForTerm("test-truecolor")
+		catch.RequireEqual(t, f.ColorDepth(), 24)
+		for _, v := range cases {
+			t.Run(fmt.Sprintf("%v", v.options), func(t *testing.T) {
+				style := f.NewStyle(cloneStyleOptions(v.options)...)
+				catch.CheckEqual(t, string(style), v.out24bit)
+			})
+		}
+		t.Run("Property", func(t *testing.T) {
+			testNewStyleProperty(t, f)
+		})
+	})
+
+	t.Run("<nil>", func(t *testing.T) {
+		f := (*sgr.Formatter)(nil)
+		catch.RequireEqual(t, f.ColorDepth(), 0)
+		for _, v := range cases {
+			t.Run(fmt.Sprintf("%v", v.options), func(t *testing.T) {
+				style := f.NewStyle(cloneStyleOptions(v.options)...)
+				catch.CheckEqual(t, string(style), "")
+			})
+		}
+	})
 }
 
 func cloneStyleOptions(ops []sgr.StyleOption) []sgr.StyleOption {
 	return append([]sgr.StyleOption(nil), ops...)
+}
+
+func testNewStyleProperty(t *testing.T, formatter *sgr.Formatter) {
+	f := func(x []sgr.StyleOption) bool {
+		y := formatter.NewStyle(cloneStyleOptions(x)...)
+		pass := len(y) > 0 && strings.HasPrefix(string(y), "\x1b[") &&
+			strings.HasSuffix(string(y), "m")
+		if !pass {
+			t.Logf("%v -> %#v", x, string(y))
+		}
+		return pass
+	}
+	if err := quick.Check(f, nil); err != nil {
+		t.Error(err)
+	}
 }
