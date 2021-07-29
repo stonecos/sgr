@@ -2,8 +2,6 @@ image: nixos/latest
 packages:
     - nixos.go
     - nixos.golangci-lint
-    - nixos.podman
-    - nixos.jq
 tasks:
   - build: |
       cd sgr
@@ -12,13 +10,6 @@ tasks:
       cd sgr
       nix-shell --pure --command "go test -v ./..."
       nix-shell --pure --arg enableLint true --command "golangci-lint run -v --enable=ineffassign,misspell,gosec,govet,lll,golint ./..."
-  - test-1_9: |
-      sudo mkdir -p /etc/containers
-      sudo curl -L -o /etc/containers/registries.conf https://src.fedoraproject.org/rpms/containers-common/raw/rawhide/f/registries.conf
-      sudo curl -L -o /etc/containers/policy.json https://src.fedoraproject.org/rpms/containers-common/raw/rawhide/f/default-policy.json
-      bash ./sgr/.builds/download-frozen-image-v2.sh golang-1.9 golang:1.9
-      tar cC golang-1.9 . | podman load
-      podman run --mount type=bind,src=$(realpath .)/sgr,target=/home/build/src/git.sr.ht/~rj/sgr  -it golang:1.9 bash /home/build/src/git.sr.ht/~rj/sgr/.builds/podman-build.sh
   - coverprofile: |
       cd sgr
       go test -coverprofile=cover.out ./...
