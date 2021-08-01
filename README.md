@@ -19,13 +19,14 @@ The package can be installed from the command line using the [go](https://golang
 
 Package documentation and examples are on [Go Reference](https://pkg.go.dev/git.sr.ht/~rj/sgr).
 
-As a small introduction, the following snippet prints to the console using some bold text.  You can experiment with the snippet on the [go playground](https://play.golang.org/p/U9Hru3lvDYw).
+As a small introduction, the following snippet prints to the console using some bold text.  You can experiment with the snippet on the [go playground](https://play.golang.org/p/T7h1BDZvUtq).
 
 ```go
 func main() {
 	// The formatter is responsible for deciding when and what escape
-	// codes to use.
-	f := sgr.NewFormatter("")
+	// codes to use.  The call to NewFormatter will return a formatter
+	// suitable for use with standard out.
+	f := sgr.NewFormatter()
 
 	// Print some text with bold.
 	fmt.Println("Hello,", f.Bold("world!"))
