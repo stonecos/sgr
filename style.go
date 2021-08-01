@@ -197,6 +197,7 @@ func writeCommand(sb []byte, op byte) []byte {
 // StyleOption encodes a single display attribute.
 type StyleOption uint32
 
+// Display attributes available for use with NewStyle.
 const (
 	Bold       StyleOption = 1 // Set the style to bold.
 	Dim        StyleOption = 2 // Set the style to dim.

@@ -3,6 +3,8 @@
 package palette
 
 var (
+	// Palette is the 256-color lookup table defined by ANSI for use with
+	// SGR escape codes.
 	Palette = [0x100]RGB{
 		{0, 0, 0},
 		{192, 0, 0},

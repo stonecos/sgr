@@ -2,7 +2,7 @@ package palette
 
 import "fmt"
 
-// RGBA represents a traditional 24-bit color, having 8
+// RGB represents a traditional 24-bit color, having 8
 // bits for each of red, green, and blue.
 type RGB struct {
 	R, G, B uint8
