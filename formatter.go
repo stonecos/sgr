@@ -50,12 +50,17 @@ func NewFormatterForFile(file *os.File) *Formatter {
 		return nil
 	}
 
+	// https://no-color.org/
 	if _, nocolor := os.LookupEnv("NO_COLOR"); nocolor {
 		return &monoFormatter
 	}
 
+	// The environment variable COLORTERM overrides the color depth
+	// inferred from TERM.  Check for a value indicating color support.
 	if colorterm := os.Getenv("COLORTERM"); colorterm == "truecolor" || colorterm == "24bit" {
 		return &truecolorFormatter
+	} else if colorterm == "yes" || colorterm == "true" {
+		return &paletteFormatter
 	}
 
 	return NewFormatterForTerm(term)
