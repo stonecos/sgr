@@ -51,6 +51,8 @@ This packages does not aim to support a complete list of SGR escape codes, eithe
 * [github.com/mattn/go-colorable](https://pkg.go.dev/github.com/mattn/go-colorable): Colorable writer for windows.
 * [github.com/mitchellh/colorstring](https://pkg.go.dev/github.com/mitchellh/colorstring): colorstring is a Go library for outputting colored strings to a console using a simple inline syntax in your string to specify the color to print as.
 * [github.com/wzshiming/ctc](https://pkg.go.dev/github.com/wzshiming/ctc): The non-invasive cross-platform terminal color library does not need to modify the Print method.
+* [github.com/muesli/termenv](https://pkg.go.dev/github.com/muesli/termenv): Lets you safely use advanced styling options on the terminal.
+* [github.com/gdamore/tcell](https://pkg.go.dev/github.com/gdamore/tcell): Tcell is a Go package that provides a cell based view for text terminals.
 
 ## License
 
