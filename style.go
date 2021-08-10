@@ -61,13 +61,13 @@ func (f *Formatter) NewStyle(ops ...StyleOption) Style {
 
 func removeColorOptions(ops []StyleOption) []StyleOption {
 	n := 0
-	for ; n < len(ops) && !isColorOption(uint8(ops[n])); n++ {
+	for ; n < len(ops) && !ops[n].isColor(); n++ {
 	}
 	if n >= len(ops) {
 		return ops
 	}
 	for _, v := range ops[n+1:] {
-		if !isColorOption(uint8(v)) {
+		if !v.isColor() {
 			ops[n] = v
 			n++
 		}
@@ -75,36 +75,28 @@ func removeColorOptions(ops []StyleOption) []StyleOption {
 	return ops[:n]
 }
 
-func isColorOption(op uint8) bool {
-	return (op >= 30 && op <= 49) || (op >= 90 && op <= 107) || (op&0x80) != 0
-}
-
 func filterColorOptionsTo4(ops []StyleOption) []StyleOption {
 	for i, v := range ops {
 		switch v & 0xFF {
 		case 0x80:
-			clr := int((v >> 8) & 0xff)
+			clr := v.palette()
 			if clr > 15 {
 				rgb := palette.Palette[clr]
 				clr = palette.FindSimpleColor(rgb.R, rgb.G, rgb.B)
 			}
 			ops[i] = FG(adjustSimpleColor(clr))
 		case 0x81:
-			clr := int((v >> 8) & 0xff)
+			clr := v.palette()
 			if clr > 15 {
 				rgb := palette.Palette[clr]
 				clr = palette.FindSimpleColor(rgb.R, rgb.G, rgb.B)
 			}
 			ops[i] = BG(adjustSimpleColor(clr))
 		case 0x82:
-			r := uint8(v >> 8)
-			g := uint8(v >> 16)
-			b := uint8(v >> 24)
+			r, g, b := v.rgb()
 			ops[i] = FG(adjustSimpleColor(palette.FindSimpleColor(r, g, b)))
 		case 0x83:
-			r := uint8(v >> 8)
-			g := uint8(v >> 16)
-			b := uint8(v >> 24)
+			r, g, b := v.rgb()
 			ops[i] = BG(adjustSimpleColor(palette.FindSimpleColor(r, g, b)))
 		}
 	}
@@ -123,14 +115,10 @@ func filterColorOptionsTo8(ops []StyleOption) []StyleOption {
 	for i, v := range ops {
 		switch v & 0xFF {
 		case 0x82:
-			r := uint8(v >> 8)
-			g := uint8(v >> 16)
-			b := uint8(v >> 24)
+			r, g, b := v.rgb()
 			ops[i] = FG8(PaletteColor(palette.FindPaletteColor(r, g, b)))
 		case 0x83:
-			r := uint8(v >> 8)
-			g := uint8(v >> 16)
-			b := uint8(v >> 24)
+			r, g, b := v.rgb()
 			ops[i] = BG8(PaletteColor(palette.FindPaletteColor(r, g, b)))
 		}
 	}
@@ -246,4 +234,20 @@ func BG24(r, g, b uint8) StyleOption {
 		(StyleOption(r) << 8) |
 		(StyleOption(g) << 16) |
 		(StyleOption(b) << 24)
+}
+
+func (op StyleOption) isColor() bool {
+	i := byte(op)
+	return (i >= 30 && i <= 49) || (i >= 90 && i <= 107) || (i&0x80) != 0
+}
+
+func (op StyleOption) palette() int {
+	return int((op >> 8) & 0xff)
+}
+
+func (op StyleOption) rgb() (r, g, b uint8) {
+	r = uint8(op >> 8)
+	g = uint8(op >> 16)
+	b = uint8(op >> 24)
+	return r, g, b
 }
