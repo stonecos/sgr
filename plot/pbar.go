@@ -59,8 +59,14 @@ func (pb *pbar) Format(f fmt.State, v rune) {
 		_, _ = f.Write(pb.style)
 	}
 	if midpoint > 1 {
-		pad.WritePadding(f, midpoint-1, "================")
-		_, _ = io.WriteString(f, ">")
+		if haveUTF8 && len(pb.style) > 0 {
+			pad.WritePadding(f, (midpoint-1)*len("≡"),
+				"≡≡≡≡≡≡≡≡≡≡≡≡≡≡")
+			_, _ = io.WriteString(f, "\u25B6")
+		} else {
+			pad.WritePadding(f, midpoint-1, "================")
+			_, _ = io.WriteString(f, ">")
+		}
 	}
 	pad.WriteSpaces(f, width-midpoint)
 	if len(pb.style) > 0 {
