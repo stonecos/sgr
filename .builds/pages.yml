@@ -1,8 +1,8 @@
 image: nixos/latest
 packages:
-    - nixos.go
-    - nixos.git
-    - nixos.termtosvg
+  - nixos.go
+  - nixos.git
+  - nixos.termtosvg
 secrets:
   - 22dee007-9353-4468-89ad-8d1fe5066ca7
 sources:
@@ -15,7 +15,7 @@ tasks:
       go test -coverprofile=cover.out ./...
       go tool cover -html=cover.out -o=../srht-pages/sgr/cover.html
   - badges: |
-      go install gitlab.com/stone.code/badger@v0.6.0
+      go install git.sr.ht/~rj/badger@v0.7.0
       cd sgr
       COVERAGE=`go tool cover -func=cover.out | awk '/total/ {print $3}'`
       ~/go/bin/badger coverage -o=../srht-pages/sgr/coverage.svg $COVERAGE

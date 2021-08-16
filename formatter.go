@@ -17,7 +17,7 @@ var (
 	paletteFormatter   = Formatter{colorDepth: 8}
 	truecolorFormatter = Formatter{colorDepth: 24}
 
-	// Memoization for NewFormatter
+	// Memoization for NewFormatter.
 	newFormatterVal  *Formatter
 	newFormatterOnce sync.Once
 )

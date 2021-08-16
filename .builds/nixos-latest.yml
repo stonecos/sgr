@@ -1,7 +1,9 @@
 image: nixos/latest
 packages:
-    - nixos.go
-    - nixos.golangci-lint
+  - nixos.go
+  - nixos.golangci-lint
+environment:
+  LINTERS: "ineffassign,misspell,godot,gosec,govet,lll,revive"
 tasks:
   - build: |
       cd sgr
@@ -9,7 +11,7 @@ tasks:
   - test: |
       cd sgr
       nix-shell --pure --command "go test -v ./..."
-      nix-shell --pure --arg enableLint true --command "golangci-lint run -v --enable=ineffassign,misspell,gosec,govet,lll,revive ./..."
+      nix-shell --pure --arg enableLint true --command "golangci-lint run -v --enable=$LINTERS ./..."
   - coverprofile: |
       cd sgr
       go test -coverprofile=cover.out ./...

@@ -1,7 +1,7 @@
 image: nixos/latest
 packages:
-    - nixos.podman
-    - nixos.jq
+  - nixos.podman
+  - nixos.jq
 tasks:
   - config: |
       sudo mkdir -p /etc/containers
