@@ -1,6 +1,8 @@
 image: debian/stable
 packages:
   - golang-go
+environment:
+  MATRIX: darwin/amd64 freebsd/amd64 linux/amd64 openbsd/amd64 windows/amd64
 tasks:
   - build: |
       cd sgr
@@ -20,5 +22,11 @@ tasks:
       go run simple/main.go
       go run color/main.go
       go run style/main.go
+  - crossbuild: |
+      cd sgr
+      for dist in $MATRIX; do
+        echo ${dist}
+        GOOS=${dist%/*} GOARCH=${dist#*/} go build -v ./...
+      done
 artifacts:
   - sgr/cover.html
