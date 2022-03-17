@@ -1,11 +1,26 @@
 package wcwidth_test
 
 import (
+	"fmt"
+	"strings"
 	"testing"
 
 	"git.sr.ht/~rj/sgr/wcwidth"
 	"gitlab.com/stone.code/catch"
 )
+
+func ExampleString() {
+	const line = "Hello, 世界!"
+
+	fmt.Println("01234567899876543210")
+
+	width := wcwidth.String(line)
+	fmt.Printf("%s%s\n", strings.Repeat(" ", (20-width)/2), line)
+
+	// Output:
+	// 01234567899876543210
+	//     Hello, 世界!
+}
 
 func TestRune(t *testing.T) {
 	cases := []struct {

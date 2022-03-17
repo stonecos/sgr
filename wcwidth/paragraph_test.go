@@ -1,10 +1,36 @@
 package wcwidth_test
 
 import (
+	"fmt"
 	"testing"
 
 	"git.sr.ht/~rj/sgr/wcwidth"
 )
+
+const (
+	lorem = `Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer feugiat scelerisque est non feugiat. Donec at ligula tristique neque dignissim pellentesque sit amet dictum magna. Phasellus dictum cursus quam, sit amet iaculis magna mollis vitae. Sed libero justo, tempus vitae ullamcorper et, aliquam sit amet augue. Vivamus erat libero, tincidunt tincidunt est et, pellentesque semper lacus. Donec elementum non odio.`
+)
+
+func ExampleParagraphLineBreak() {
+	const width = 60 /* columns */
+
+	line, _, rest := wcwidth.ParagraphLineBreak(width, lorem)
+	fmt.Println(line)
+	for rest != "" {
+		line, _, rest = wcwidth.ParagraphLineBreak(width, rest)
+		fmt.Println(line)
+	}
+
+	// Output:
+	// Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+	// Integer feugiat scelerisque est non feugiat. Donec at ligula
+	// tristique neque dignissim pellentesque sit amet dictum
+	// magna. Phasellus dictum cursus quam, sit amet iaculis magna
+	// mollis vitae. Sed libero justo, tempus vitae ullamcorper et,
+	// aliquam sit amet augue. Vivamus erat libero, tincidunt
+	// tincidunt est et, pellentesque semper lacus. Donec elementum
+	// non odio.
+}
 
 func TestParagraphLineBreak(t *testing.T) {
 	cases := []struct {
