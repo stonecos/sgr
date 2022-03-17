@@ -45,11 +45,5 @@ func lineBreak(maxlen int, text string, offset, width int) (string, int, string)
 		}
 	}
 
-	if width > maxlen {
-		return strings.TrimSpace(text[:lastOffset]),
-			lastWidth,
-			strings.TrimSpace(text[lastOffset:])
-	}
-
 	return text, width, ""
 }

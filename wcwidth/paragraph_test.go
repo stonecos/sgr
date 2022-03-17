@@ -27,6 +27,7 @@ func TestParagraphLineBreak(t *testing.T) {
 		{"世 界", 6, "世 界", ""},
 		{"世 界", 5, "世 界", ""},
 		{"世 界", 4, "世", "界"},
+		{"supercalifragilisticexpialidocious", 10, "supercalifragilisticexpialidocious", ""},
 	}
 
 	for i, v := range cases {
