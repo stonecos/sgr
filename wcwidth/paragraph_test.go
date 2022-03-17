@@ -8,7 +8,7 @@ import (
 )
 
 const (
-	lorem = `Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer feugiat scelerisque est non feugiat. Donec at ligula tristique neque dignissim pellentesque sit amet dictum magna. Phasellus dictum cursus quam, sit amet iaculis magna mollis vitae. Sed libero justo, tempus vitae ullamcorper et, aliquam sit amet augue. Vivamus erat libero, tincidunt tincidunt est et, pellentesque semper lacus. Donec elementum non odio.`
+	lorem = `Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer feugiat scelerisque est non feugiat. Donec at ligula tristique neque dignissim pellentesque sit amet dictum magna. Phasellus dictum cursus quam, sit amet iaculis magna mollis vitae. Sed libero justo, tempus vitae ullamcorper et, aliquam sit amet augue. Vivamus erat libero, tincidunt tincidunt est et, pellentesque semper lacus. Donec elementum non odio.` //nolint:lll
 )
 
 func ExampleParagraphLineBreak() {

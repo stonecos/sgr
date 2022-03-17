@@ -2,9 +2,13 @@ package wcwidth
 
 import "unicode"
 
-// Rune return the number of columns required when printing the rune to a
+// RuneWidth return the number of columns required when printing the rune to a
 // terminal.
-func Rune(r rune) int {
+//
+// If the rune is the null character, this functionos returns zero.
+//
+// If the rune is a control character, this functions a non-specified value.
+func RuneWidth(r rune) int {
 	// Null character is a special case.
 	if r == 0 {
 		return 0
@@ -32,13 +36,14 @@ func Rune(r rune) int {
 	return 1
 }
 
-// Strings return the number of columns required when printing the string to a
-// terminal.
-func String(s string) int {
+// StringWidth returns the number of columns required when printing the string
+// to a terminal.  The string should not contain the null character, or any
+// control character.
+func StringWidth(s string) int {
 	width := 0
 
 	for _, r := range s {
-		width += Rune(r)
+		width += RuneWidth(r)
 	}
 
 	return width

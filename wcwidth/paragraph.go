@@ -16,7 +16,7 @@ func ParagraphLineBreak(maxlen int, text string) (string, int, string) {
 			return lineBreak(maxlen, text, i, width)
 		}
 
-		width += Rune(r)
+		width += RuneWidth(r)
 	}
 
 	return text, width, ""
@@ -35,7 +35,7 @@ func lineBreak(maxlen int, text string, offset, width int) (string, int, string)
 		}
 
 		// Advance the width to include the current rune
-		width += Rune(r)
+		width += RuneWidth(r)
 
 		// Check if we are too wide.
 		if width > maxlen {

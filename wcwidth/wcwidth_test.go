@@ -9,12 +9,12 @@ import (
 	"gitlab.com/stone.code/catch"
 )
 
-func ExampleString() {
+func ExampleStringWidth() {
 	const line = "Hello, 世界!"
 
 	fmt.Println("01234567899876543210")
 
-	width := wcwidth.String(line)
+	width := wcwidth.StringWidth(line)
 	fmt.Printf("%s%s\n", strings.Repeat(" ", (20-width)/2), line)
 
 	// Output:
@@ -47,7 +47,7 @@ func TestRune(t *testing.T) {
 
 	for _, v := range cases {
 		t.Run(string(v.r), func(t *testing.T) {
-			catch.CheckEqual(t, wcwidth.Rune(v.r), v.w)
+			catch.CheckEqual(t, wcwidth.RuneWidth(v.r), v.w)
 			t.Logf("codepoint = %x", uint(v.r))
 		})
 	}
@@ -64,6 +64,6 @@ func TestString(t *testing.T) {
 	}
 
 	for _, v := range cases {
-		catch.CheckEqual(t, wcwidth.String(v.s), v.w)
+		catch.CheckEqual(t, wcwidth.StringWidth(v.s), v.w)
 	}
 }
