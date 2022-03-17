@@ -22,7 +22,7 @@ tasks:
       ~/go/bin/badger text -o=../srht-pages/sgr/version.svg Version "$(git describe --abbrev=0)"
   - banner: |
       cd sgr
-      termtosvg /tmp/sgr-banner -g 80x12 --still-frames --command "go run example/banner/main.go"
+      TERM=xterm-color termtosvg /tmp/sgr-banner -g 80x12 --still-frames --command "go run example/banner/main.go"
       FILENAME=$(ls /tmp/sgr-banner | sort -r | head -n 1)
       mv /tmp/sgr-banner/$FILENAME ../srht-pages/sgr/banner.svg
   - publish: |
