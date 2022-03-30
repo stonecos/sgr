@@ -3,7 +3,7 @@ packages:
   - nixos.go
   - nixos.golangci-lint
 environment:
-  LINTERS: "ineffassign,misspell,godot,gosec,govet,lll,revive"
+  LINTERS: "ineffassign,misspell,godot,gofmt,gosec,govet,lll,revive"
 tasks:
   - build: |
       cd sgr
