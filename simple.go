@@ -11,6 +11,7 @@ var (
 	sgrReset   = []byte("\x1b[0m")
 	sgrBold    = []byte("\x1b[1m")
 	sgrDim     = []byte("\x1b[2m")
+	sgrItalic  = []byte("\x1b[3m")
 	sgrRedFG   = []byte("\x1b[31m")
 	sgrGreenFG = []byte("\x1b[32m")
 )
@@ -31,6 +32,26 @@ func (s boldFormatter) Format(f fmt.State, v rune) {
 	format(
 		f, v,
 		sgrBold,
+		string(s),
+	)
+}
+
+// Italic returns an object which will show the text in italic when printed
+// using a function in package fmt.
+func (f *Formatter) Italic(text string) interface{} {
+	if f == nil {
+		return text
+	}
+
+	return italicFormatter(text)
+}
+
+type italicFormatter string
+
+func (s italicFormatter) Format(f fmt.State, v rune) {
+	format(
+		f, v,
+		sgrItalic,
 		string(s),
 	)
 }

@@ -13,6 +13,7 @@ func main() {
 	fmt.Printf("--> %-20s <--\n", "Hello, world!")
 	fmt.Printf("--> %-20s <--\n", f.Bold("Hello, world!"))
 	fmt.Printf("--> %-20s <--\n", f.Dim("Hello, world!"))
+	fmt.Printf("--> %-20s <--\n", f.Italic("Hello, world!"))
 	fmt.Printf("--> %-20s <--\n", f.Red("Hello, world!"))
 	fmt.Printf("--> %-20s <--\n", f.Green("Hello, world!"))
 }

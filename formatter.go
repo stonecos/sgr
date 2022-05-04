@@ -139,6 +139,20 @@ func (f *Formatter) Dimf(format string, a ...interface{}) interface{} {
 	}
 }
 
+// Italicf returns an object which will show the formatted text in italic when
+// printed using a function in package fmt.
+func (f *Formatter) Italicf(format string, a ...interface{}) interface{} {
+	if f == nil {
+		return fmt.Sprintf(format, a...)
+	}
+
+	return &formatter{
+		prefix: sgrItalic,
+		format: format,
+		args:   a,
+	}
+}
+
 // Redf returns an object which will show the formatted text in red when
 // printed using a function in package fmt.
 func (f *Formatter) Redf(format string, a ...interface{}) interface{} {

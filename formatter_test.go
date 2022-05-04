@@ -156,6 +156,14 @@ func TestNewFormatterWithANSI(t *testing.T) {
 	}
 }
 
+func TestFormatter_Italicf(t *testing.T) {
+	f := sgr.NewFormatterWithANSI()
+	catch.CheckEqual(t, fmt.Sprintf("a%sd", f.Italicf("b%c", 'c')), "a\x1b[3mbc\x1b[0md")
+
+	f = nil
+	catch.CheckEqual(t, fmt.Sprintf("a%sd", f.Italicf("b%c", 'c')), "abcd")
+}
+
 func TestFormatter_Dimf(t *testing.T) {
 	f := sgr.NewFormatterWithANSI()
 	catch.CheckEqual(t, fmt.Sprintf("a%sd", f.Dimf("b%c", 'c')), "a\x1b[2mbc\x1b[0md")
@@ -178,4 +186,33 @@ func TestFormatter_Greenf(t *testing.T) {
 
 	f = nil
 	catch.CheckEqual(t, fmt.Sprintf("a%sd", f.Greenf("b%c", 'c')), "abcd")
+}
+
+func TestFormatter_Style(t *testing.T) {
+	f := sgr.NewFormatterWithANSI()
+
+	ops := func(ops ...sgr.StyleOption) []sgr.StyleOption {
+		return ops
+	}
+
+	cases := []struct {
+		options []sgr.StyleOption
+		format  string
+		out1    string
+		out2    string
+	}{
+		{ops(), "%s", "\x1b[0mabcd\x1b[0m", "\x1b[0mabcd\x1b[0m"},
+		{ops(sgr.Bold), "%10s", "\x1b[1m%!(BADWIDTH)abcd\x1b[0m", "\x1b[1m      abcd\x1b[0m"},
+		{ops(sgr.Dim), "%.10s", "\x1b[2m%!(BADPREC)abcd\x1b[0m", "\x1b[2mabcd\x1b[0m"},
+		{ops(sgr.Dim), "%.2s", "\x1b[2m%!(BADPREC)abcd\x1b[0m", "\x1b[2mab\x1b[0m"},
+		{ops(sgr.FG(sgr.Red), sgr.CrossedOut), "%.10s", "\x1b[31;9m%!(BADPREC)abcd\x1b[0m", "\x1b[31;9mabcd\x1b[0m"},
+	}
+
+	for _, v := range cases {
+		t.Run(fmt.Sprintf("%v-%v", v.options, v.format), func(t *testing.T) {
+			style := f.NewStyle(v.options...)
+			catch.CheckEqual(t, fmt.Sprintf(v.format, f.Style(style, "%s", "abcd")), v.out1)
+			catch.CheckEqual(t, fmt.Sprintf("%s", f.Style(style, v.format, "abcd")), v.out2)
+		})
+	}
 }
