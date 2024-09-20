@@ -10,6 +10,11 @@ Package sgr provides formatters to write ANSI escape sequences that can format a
 
 ![Banner image](https://rj.srht.site/sgr/banner.svg)
 
+* Complete coverage of the Select Graphic Rendition (SGR) section of the ANSI escape sequences.
+* Statically typed API avoids the use of untyped or embedded formatting strings.
+* Performance aware API.
+* Compatible with using io.Writer and the standard library.
+
 ## Install
 
 The package can be installed from the command line using the [go](https://golang.org/cmd/go/) tool.  There are no dependencies beyond the standard library.  Any version of Go should work.
