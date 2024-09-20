@@ -54,6 +54,7 @@ This packages does not aim to support a complete list of SGR escape codes, eithe
 * [github.com/wzshiming/ctc](https://pkg.go.dev/github.com/wzshiming/ctc): The non-invasive cross-platform terminal color library does not need to modify the Print method.
 * [github.com/muesli/termenv](https://pkg.go.dev/github.com/muesli/termenv): Lets you safely use advanced styling options on the terminal.
 * [github.com/gdamore/tcell](https://pkg.go.dev/github.com/gdamore/tcell): Tcell is a Go package that provides a cell based view for text terminals.
+* [github.com/juju/ansiterm](https://pkg.go.dev/github.com/juju/ansiterm): Package ansiterm provides a Writer that writes out the ANSI escape codes for color and styles.
 
 ## License
 
