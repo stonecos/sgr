@@ -2,7 +2,7 @@ package sgr_test
 
 import (
 	"fmt"
-	"io/ioutil"
+	"io"
 	"testing"
 
 	"git.sr.ht/~rj/sgr"
@@ -16,7 +16,7 @@ func BenchmarkNewFormatter(b *testing.B) {
 }
 
 func BenchmarkFormatter_Boldf_ansi(b *testing.B) {
-	w := ioutil.Discard
+	w := io.Discard
 	f := sgr.NewFormatterWithANSI()
 
 	b.ResetTimer()
@@ -26,7 +26,7 @@ func BenchmarkFormatter_Boldf_ansi(b *testing.B) {
 }
 
 func BenchmarkFormatter_Boldf_dumb(b *testing.B) {
-	w := ioutil.Discard
+	w := io.Discard
 	f := (*sgr.Formatter)(nil)
 
 	b.ResetTimer()
@@ -36,7 +36,7 @@ func BenchmarkFormatter_Boldf_dumb(b *testing.B) {
 }
 
 func BenchmarkFormatter_Boldf_none(b *testing.B) {
-	w := ioutil.Discard
+	w := io.Discard
 
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
@@ -45,7 +45,7 @@ func BenchmarkFormatter_Boldf_none(b *testing.B) {
 }
 
 func BenchmarkFormatter_Style_ansi(b *testing.B) {
-	w := ioutil.Discard
+	w := io.Discard
 	f := sgr.NewFormatterWithANSI()
 
 	b.ResetTimer()
@@ -56,7 +56,7 @@ func BenchmarkFormatter_Style_ansi(b *testing.B) {
 }
 
 func BenchmarkFormatter_Style_dumb(b *testing.B) {
-	w := ioutil.Discard
+	w := io.Discard
 	f := (*sgr.Formatter)(nil)
 
 	b.ResetTimer()
@@ -67,7 +67,7 @@ func BenchmarkFormatter_Style_dumb(b *testing.B) {
 }
 
 func BenchmarkFormatter_Style_none(b *testing.B) {
-	w := ioutil.Discard
+	w := io.Discard
 
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
@@ -133,6 +133,24 @@ func ExampleFormatter_Style() {
 
 	// Output:
 	// "Hello, \x1b[1;5;34mworld!\x1b[0m\n"
+}
+
+func TestNewFormatterForWriter(t *testing.T) {
+	cases := []struct {
+		name  string
+		w     io.Writer
+		isNil bool
+	}{
+		{"nil", nil, true},
+		{"io.Discard", io.Discard, true},
+	}
+
+	for _, v := range cases {
+		t.Run(v.name, func(t *testing.T) {
+			f := sgr.NewFormatterForWriter(v.w)
+			catch.CheckEqual(t, f == nil, v.isNil)
+		})
+	}
 }
 
 func TestNewFormatterWithANSI(t *testing.T) {

@@ -2,14 +2,14 @@ package sgr_test
 
 import (
 	"fmt"
-	"io/ioutil"
+	"io"
 	"testing"
 
 	"git.sr.ht/~rj/sgr"
 )
 
 func BenchmarkFormatter_Bold_ansi(b *testing.B) {
-	w := ioutil.Discard
+	w := io.Discard
 	f := sgr.NewFormatterWithANSI()
 
 	b.ResetTimer()
@@ -19,7 +19,7 @@ func BenchmarkFormatter_Bold_ansi(b *testing.B) {
 }
 
 func BenchmarkFormatter_Bold_width(b *testing.B) {
-	w := ioutil.Discard
+	w := io.Discard
 	f := sgr.NewFormatterWithANSI()
 
 	b.ResetTimer()
@@ -29,7 +29,7 @@ func BenchmarkFormatter_Bold_width(b *testing.B) {
 }
 
 func BenchmarkFormatter_Bold_dumb(b *testing.B) {
-	w := ioutil.Discard
+	w := io.Discard
 	f := (*sgr.Formatter)(nil)
 
 	b.ResetTimer()
@@ -39,7 +39,7 @@ func BenchmarkFormatter_Bold_dumb(b *testing.B) {
 }
 
 func BenchmarkFormatter_Bold_none(b *testing.B) {
-	w := ioutil.Discard
+	w := io.Discard
 
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
