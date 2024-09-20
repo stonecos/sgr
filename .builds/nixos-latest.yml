@@ -9,6 +9,8 @@ tasks:
   - test: |
       cd sgr
       nix-shell --pure --command "go test -v ./..."
+  - lint: |
+      cd sgr
       nix-shell --pure --arg enableLint true --command "golangci-lint run -v ./..."
   - coverprofile: |
       cd sgr
@@ -17,9 +19,9 @@ tasks:
   - benchmark: |
       cd sgr
       nix-shell --pure --command "go test -v -bench=."
-  - lint: |
+  - lint-all: |
       cd sgr
-      nix-shell --pure --arg enableLint true --command "golangci-lint run -v --enable-all ./..." || true
+      nix-shell --pure --arg enableLint true --command "golangci-lint run -v --no-config --enable-all ./..." || true
   - examples: |
       cd sgr
       nix-shell --pure --command "go run example/simple/main.go"
