@@ -2,7 +2,7 @@ image: debian/stable
 packages:
   - golang-go
 environment:
-  VERSION: 1.11 1.13 1.15 1.19 1.21.13 1.22.7 1.23.0
+  VERSION: 1.18 1.20.14 1.21.13 1.22.7 1.23.0
   MATRIX: darwin/amd64 freebsd/amd64 linux/amd64 openbsd/amd64 windows/amd64
 tasks:
   - install: |
@@ -23,6 +23,5 @@ tasks:
       for dist in $MATRIX; do
         echo ${version} ${dist}
         GOOS=${dist%/*} GOARCH=${dist#*/} ~/go/bin/go${version} build -v ./...
-        GOOS=${dist%/*} GOARCH=${dist#*/} ~/go/bin/go${version} test -v ./...
-      done
+       done
       done

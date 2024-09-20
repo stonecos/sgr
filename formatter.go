@@ -7,7 +7,7 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/mattn/go-isatty"
+	xterm "golang.org/x/term"
 )
 
 var (
@@ -46,7 +46,7 @@ func NewFormatter() *Formatter {
 // the file.
 func NewFormatterForFile(file *os.File) *Formatter {
 	term := os.Getenv("TERM")
-	if term == "dumb" || !isatty.IsTerminal(file.Fd()) {
+	if term == "dumb" || !xterm.IsTerminal(int(file.Fd())) {
 		return nil
 	}
 
