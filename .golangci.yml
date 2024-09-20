@@ -1,0 +1,19 @@
+linters:
+  enable:
+    - ineffassign
+    - misspell
+    - godot
+    - gci
+    - gofmt
+    - gosec
+    - govet
+    - lll
+    - revive
+    - staticcheck
+    - whitespace
+
+linters-settings:
+  revive:
+    rules:
+      - name: unused-parameter
+        disabled: true

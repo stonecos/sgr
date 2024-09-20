@@ -61,7 +61,7 @@ func (f *Formatter) NewStyle(ops ...StyleOption) Style {
 
 func removeColorOptions(ops []StyleOption) []StyleOption {
 	n := 0
-	for ; n < len(ops) && !ops[n].isColor(); n++ {
+	for ; n < len(ops) && !ops[n].isColor(); n++ { //nolint:revive // bug in revive
 	}
 	if n >= len(ops) {
 		return ops

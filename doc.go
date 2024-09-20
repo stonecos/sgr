@@ -12,7 +12,7 @@
 // red text.  To get full control over the color and formatting of some text,
 // first create a Style, and then use Formatter.Style.
 //
-// Printing
+// # Printing
 //
 // Calls to functions and methods in this package do not directly result in any
 // io.  To get the colorized text, the return values of certain methods must
@@ -27,7 +27,7 @@
 // no options are supported.  To control options such as width and precision,
 // use the format string passed to Formatter.Boldf
 //
-// Environment Variables
+// # Environment Variables
 //
 // Selection of the correct formatter depends on several environment variables.
 // Primarily, package sgr checks the value of TERM to see if any color space
