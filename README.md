@@ -10,8 +10,9 @@ Package sgr provides formatters to write ANSI escape sequences that can format a
 
 ![Banner image](https://rj.srht.site/sgr/banner.svg)
 
-* Complete coverage of the Select Graphic Rendition (SGR) section of the ANSI escape sequences.
+* Coverage of the Select Graphic Rendition (SGR) section of the ANSI escape sequences.
 * Statically typed API avoids the use of untyped or embedded formatting strings.
+* Automatic mapping to lower bit-width colours, when necessary, to match the terminal's support
 * Performance aware API.
 * Compatible with using io.Writer and the standard library.
 
