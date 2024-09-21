@@ -38,11 +38,17 @@ func TestRune(t *testing.T) {
 		{'カ', 2},
 		{'イ', 2},
 		{'!', 1},
+		{'a', 1},
+		{'A', 1},
+		{'z', 1},
+		{'Z', 1},
+		{'#', 1},
 		{'\u05bf', 0}, // Combining
 		{'\u0301', 0}, // Combining acute accent
 		{'\u0410', 1}, // Cyrillic Capital Letter A
 		{'\u0488', 0}, // Combining Cyrillic Hundred Thousands Sign
 		{'\u00ad', 1}, // Soft hyphen
+		{0, 0},        // Special case, width of null rune is zero
 	}
 
 	for _, v := range cases {
