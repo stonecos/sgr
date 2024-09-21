@@ -135,6 +135,20 @@ func ExampleFormatter_Style() {
 	// "Hello, \x1b[1;5;34mworld!\x1b[0m\n"
 }
 
+func ExampleFormatter_Stylef() {
+	// Force the use of ANSI escape sequences
+	f := sgr.NewFormatterWithANSI()
+
+	// Create our fancy, fancy style.
+	myStyle := f.NewStyle(sgr.Bold, sgr.Blink, sgr.FG(sgr.Blue))
+	// And print something.
+	fmt.Printf("%#v\n",
+		fmt.Sprintf("Hello, %s\n", f.Stylef(myStyle, "%s", "world!")))
+
+	// Output:
+	// "Hello, \x1b[1;5;34mworld!\x1b[0m\n"
+}
+
 func TestNewFormatterForWriter(t *testing.T) {
 	cases := []struct {
 		name  string
@@ -215,6 +229,31 @@ func TestFormatter_Style(t *testing.T) {
 
 	cases := []struct {
 		options []sgr.StyleOption
+		out     string
+	}{
+		{ops(), "\x1b[0mabcd\x1b[0m"},
+		{ops(sgr.Bold), "\x1b[1mabcd\x1b[0m"},
+		{ops(sgr.Dim), "\x1b[2mabcd\x1b[0m"},
+		{ops(sgr.FG(sgr.Red), sgr.CrossedOut), "\x1b[31;9mabcd\x1b[0m"},
+	}
+
+	for _, v := range cases {
+		t.Run(fmt.Sprintf("%v", v.options), func(t *testing.T) {
+			style := f.NewStyle(v.options...)
+			catch.CheckEqual(t, fmt.Sprint(f.Style(style, "abcd")), v.out)
+		})
+	}
+}
+
+func TestFormatter_Stylef(t *testing.T) {
+	f := sgr.NewFormatterWithANSI()
+
+	ops := func(ops ...sgr.StyleOption) []sgr.StyleOption {
+		return ops
+	}
+
+	cases := []struct {
+		options []sgr.StyleOption
 		format  string
 		out1    string
 		out2    string
@@ -229,8 +268,8 @@ func TestFormatter_Style(t *testing.T) {
 	for _, v := range cases {
 		t.Run(fmt.Sprintf("%v-%v", v.options, v.format), func(t *testing.T) {
 			style := f.NewStyle(v.options...)
-			catch.CheckEqual(t, fmt.Sprintf(v.format, f.Style(style, "%s", "abcd")), v.out1)
-			catch.CheckEqual(t, fmt.Sprintf("%s", f.Style(style, v.format, "abcd")), v.out2)
+			catch.CheckEqual(t, fmt.Sprintf(v.format, f.Stylef(style, "%s", "abcd")), v.out1)
+			catch.CheckEqual(t, fmt.Sprintf("%s", f.Stylef(style, v.format, "abcd")), v.out2)
 		})
 	}
 }

@@ -181,9 +181,35 @@ func (f *Formatter) Greenf(format string, a ...interface{}) interface{} {
 	}
 }
 
-// Style returns an object which will show the formatted text in requested
+// Style returns an object which will show the text in bold when printed using
+// a function in package fmt.
+func (f *Formatter) Style(style Style, text string) interface{} {
+	if f == nil {
+		return text
+	}
+
+	return &styleFormatter{
+		prefix: []byte(style),
+		text:   text,
+	}
+}
+
+type styleFormatter struct {
+	prefix []byte
+	text   string
+}
+
+func (s *styleFormatter) Format(f fmt.State, v rune) {
+	format(
+		f, v,
+		s.prefix,
+		s.text,
+	)
+}
+
+// Stylef returns an object which will show the formatted text in the requested
 // style when printed using a function in package fmt.
-func (f *Formatter) Style(style Style, format string, a ...interface{}) interface{} {
+func (f *Formatter) Stylef(style Style, format string, a ...interface{}) interface{} {
 	if f == nil {
 		return fmt.Sprintf(format, a...)
 	}
@@ -202,17 +228,6 @@ type formatter struct {
 }
 
 func (s *formatter) Format(f fmt.State, v rune) {
-	if len(s.args) == 0 {
-		format(
-			f,
-			v,
-			s.prefix,
-			s.format,
-		)
-
-		return
-	}
-
 	// Check that the verb is supported.  Otherwise, print error message.
 	if v != 's' && v != 'v' {
 		// Match the error reporting from the fmt package
