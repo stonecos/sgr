@@ -2,7 +2,7 @@
 
 [![Go Reference](https://pkg.go.dev/badge/git.sr.ht/~rj/sgr.svg)](https://pkg.go.dev/git.sr.ht/~rj/sgr)
 [![Go Report Card](https://goreportcard.com/badge/git.sr.ht/~rj/sgr)](https://goreportcard.com/report/git.sr.ht/~rj/sgr)
-[![builds.sr.ht status](https://builds.sr.ht/~rj/sgr.svg)](https://builds.sr.ht/~rj/sgr?)
+[![builds.sr.ht status](https://builds.sr.ht/~rj/sgr/commits/main.svg)](https://builds.sr.ht/~rj/sgr?)
 [![Coverage badge](https://rj.srht.site/sgr/coverage.svg)](https://rj.srht.site/sgr/cover.html)
 ![Version badge](https://rj.srht.site/sgr/version.svg)
 
