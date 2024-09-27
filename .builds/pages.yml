@@ -8,6 +8,9 @@ secrets:
 sources:
   - git@git.sr.ht:~rj/srht-pages
 tasks:
+  - check-branch: |
+      cd sgr
+      test $(git rev-parse origin/main) == $(git rev-parse HEAD) || complete-build
   - init: |
       mkdir -p srht-pages/sgr
   - coverprofile: |
