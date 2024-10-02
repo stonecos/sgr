@@ -16,7 +16,7 @@ tasks:
   - coverprofile: |
       cd sgr
       go test -coverprofile=cover.out ./...
-      awk -i inplace '!/git.sr.ht\/~rj\/sgr\/example\// {print}' cover.out
+      awk -i inplace '!/git.sr.ht\/~rj\/sgr\/examples\// {print}' cover.out
       go tool cover -html=cover.out -o=../srht-pages/sgr/cover.html
   - badges: |
       go install git.sr.ht/~rj/badger@v0.7.0
@@ -27,7 +27,7 @@ tasks:
       ~/go/bin/badger text -o=../srht-pages/sgr/gomod.svg go.mod "$(awk '/go\s[0-9]+.[0-9]+/ {print}' go.mod)"
   - banner: |
       cd sgr
-      TERM=xterm-color termtosvg /tmp/sgr-banner -g 80x12 --still-frames --command "go run example/banner/main.go"
+      TERM=xterm-color termtosvg /tmp/sgr-banner -g 80x12 --still-frames --command "go run examples/banner/main.go"
       FILENAME=$(ls /tmp/sgr-banner | sort -r | head -n 1)
       mv /tmp/sgr-banner/$FILENAME ../srht-pages/sgr/banner.svg
   - publish: |

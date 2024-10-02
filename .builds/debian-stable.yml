@@ -18,7 +18,7 @@ tasks:
       cd sgr
       go test -v -bench=.
   - examples: |
-      cd sgr/example
+      cd sgr/examples 
       go run simple/main.go
       go run color/main.go
       go run style/main.go
