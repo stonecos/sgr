@@ -236,12 +236,12 @@ func (s *formatter) Format(f fmt.State, v rune) {
 		return
 	}
 
-	f.Write(s.prefix)
+	_, _ = f.Write(s.prefix)
 	if _, ok := f.Width(); ok {
 		_, _ = io.WriteString(f, "%!(BADWIDTH)")
 	} else if _, ok = f.Precision(); ok {
 		_, _ = io.WriteString(f, "%!(BADPREC)")
 	}
-	fmt.Fprintf(f, s.format, s.args...)
-	f.Write(sgrReset)
+	_, _ = fmt.Fprintf(f, s.format, s.args...)
+	_, _ = f.Write(sgrReset)
 }

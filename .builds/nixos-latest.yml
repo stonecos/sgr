@@ -28,4 +28,5 @@ tasks:
       nix-shell --pure --command "go run examples/color/main.go"
       nix-shell --pure --command "go run examples/style/main.go"
 artifacts:
+  - sgr/cover.out
   - sgr/cover.html

@@ -1,8 +1,6 @@
 image: debian/stable
 packages:
   - golang-go
-environment:
-  MATRIX: darwin/amd64 freebsd/amd64 linux/amd64 openbsd/amd64 windows/amd64
 tasks:
   - build: |
       cd sgr
@@ -10,6 +8,10 @@ tasks:
   - test: |
       cd sgr
       go test -v ./...
+  - lint: |
+      curl -sSfL https://raw.githubusercontent.com/golangci/golangci-lint/master/install.sh | sh -s v1.61.0
+      cd sgr
+      ../bin/golangci-lint run -v ./...
   - coverprofile: |
       cd sgr
       go test -coverprofile=cover.out ./...
@@ -18,15 +20,10 @@ tasks:
       cd sgr
       go test -v -bench=.
   - examples: |
-      cd sgr/examples 
+      cd sgr/examples
       go run simple/main.go
       go run color/main.go
       go run style/main.go
-  - crossbuild: |
-      cd sgr
-      for dist in $MATRIX; do
-        echo ${dist}
-        GOOS=${dist%/*} GOARCH=${dist#*/} go build -v ./...
-      done
 artifacts:
+  - sgr/cover.out
   - sgr/cover.html

@@ -10,13 +10,6 @@ tasks:
         go install golang.org/dl/go${version}@latest
         ~/go/bin/go${version} download
       done
-  - ignore: |
-      cd sgr
-      go build
-      sudo rm /home/build/go/pkg/mod/golang.org/x/sys@v0.25.0/unix/mkasm.go
-      sudo rm /home/build/go/pkg/mod/golang.org/x/sys@v0.25.0/unix/mkpost.go
-      sudo rm /home/build/go/pkg/mod/golang.org/x/sys@v0.25.0/unix/mksyscall.go
-      sudo rm /home/build/go/pkg/mod/golang.org/x/sys@v0.25.0/unix/mksysnum.go
   - crossbuild: |
       cd sgr
       for version in $VERSION; do
