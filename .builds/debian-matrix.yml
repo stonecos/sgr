@@ -18,3 +18,8 @@ tasks:
         GOOS=${dist%/*} GOARCH=${dist#*/} ~/go/bin/go${version} build -v ./...
        done
       done
+  - test: |
+      cd sgr
+      for version in $VERSION; do
+        ~/go/bin/go${version} test -v ./...
+      done
