@@ -50,6 +50,12 @@ func NewFormatterForFile(file *os.File) *Formatter {
 		return nil
 	}
 
+	// Platform hook to enable ANSI characters.  This exists mainly to support
+	// windows, where processing of ANSI escape codes is not enabled by default.
+	if !enableTerminalProcessing(file) {
+		return nil
+	}
+
 	// https://no-color.org/
 	if _, nocolor := os.LookupEnv("NO_COLOR"); nocolor {
 		return &monoFormatter
