@@ -18,7 +18,7 @@ Package sgr provides formatters to write ANSI escape sequences that can format a
 
 ## Install
 
-The package can be installed from the command line using the [go](https://golang.org/cmd/go/) tool.  There are no dependencies beyond the standard library.  Any version of Go should work.
+The package can be installed from the command line using the [go](https://golang.org/cmd/go/) tool.  There are no dependencies beyond the standard library.  Any recent version of Go should work.
 
     go get git.sr.ht/~rj/sgr
 
