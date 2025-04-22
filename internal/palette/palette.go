@@ -26,7 +26,7 @@ var (
 )
 
 func init() {
-	// Initialize colors from index 16 to 231.  These are a 6x6x6 cubee.
+	// Initialize colors from index 16 to 231.  These are a 6x6x6 cube.
 	for i := 16; i < 232; i++ {
 		r := (i - 16) / 36
 		g := ((i - 16) / 6) % 6
@@ -36,9 +36,10 @@ func init() {
 		Palette[i].B = uint8((b * 255) / 5)
 	}
 
-	// Initialize colors from inidex 232 to 255.  These are grays in 24 steps.
+	// Initialize colors from index 232 to 255.  These are grays in 24 steps.
+	// Exclude black and white, as they are in the 6x6x6 cube.
 	for i := 0; i < 24; i++ {
-		g := uint8((i * 255) / 23)
+		g := uint8(i*10 + 8)
 		Palette[i+232] = RGB{g, g, g}
 	}
 }
@@ -62,16 +63,21 @@ func FindSimpleColor(r, g, b uint8) int {
 
 // FindPaletteColor matches the r, g, b, color to the closest color in the
 // 8-bit palette.  The first 16 colors are not used, as the exact color for
-// those entries are terminal dependent, and matching cannot be guarantted.
+// those entries are terminal dependent, and matching cannot be guaranteed.
 func FindPaletteColor(r, g, b uint8) int {
-	color := 16
-	dist := calculateDistance(RGB{r, g, b}, RGB{})
-
 	// Avoid using the first 16 colors from the palette.  Terminals
 	// disagree about the exact RGB for those colors, and the values in the
-	// palette are just approximations.
+	// palette for the first 16 colors are just approximations.
 
-	for i := 17; i < 0x100; i++ {
+	// Lookup color from the 6x6x6 cube.
+	ri := (int(r) * 6) / 0x100
+	gi := (int(g) * 6) / 0x100
+	bi := (int(b) * 6) / 0x100
+	color := ri*36 + gi*6 + bi + 16
+
+	// See if any color from the gray palette is a better match.
+	dist := calculateDistance(RGB{r, g, b}, Palette[color])
+	for i := 232; i < 0x100; i++ {
 		newDist := calculateDistance(RGB{r, g, b}, Palette[i])
 		if newDist < dist {
 			color = i

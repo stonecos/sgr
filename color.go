@@ -2,12 +2,14 @@ package sgr
 
 import "git.sr.ht/~rj/sgr/internal/palette"
 
-// Color represents a 4-bit "standard" color from the ANSI specification.
-// The color can be used to set the foreground or background color for text.
+// Color represents a 4-bit "standard" color from the ANSI specification. The
+// color can be used to set the foreground or background color for text.
+//
+// Note that the exact RGB values used for these colors vary between terminals.
+// Further, users can complete remap these colors.
 type Color uint8
 
-// The following colors are the standard color provided by the ANSI
-// standard.
+// These colors are the standard 4-bit colors provided by the ANSI standard.
 const (
 	Black Color = iota
 	Red
