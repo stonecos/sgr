@@ -3,7 +3,6 @@ package termimage
 import (
 	"bytes"
 	"errors"
-	"fmt"
 	"image"
 	"image/draw"
 	"io"
@@ -25,18 +24,23 @@ func DrawImage(w io.Writer, f *sgr.Formatter, src image.Image) error {
 		return ErrWidthTooSmall
 	}
 
-	if gray, ok := src.(*image.Gray); ok {
-		return drawImageGray(w, gray)
-	}
-	if alpha, ok := src.(*image.Alpha); ok {
-		return drawImageAlpha(w, alpha)
-	}
-
+	// Fallback to ASCII art if the terminal support does not have any
+	// color depth.
 	if f == nil || f.ColorDepth() <= 1 {
+		if gray, ok := src.(*image.Gray); ok {
+			return drawASCII(w, gray.Pix, gray.Stride, gray.Rect)
+		}
+		if alpha, ok := src.(*image.Alpha); ok {
+			return drawASCII(w, alpha.Pix, alpha.Stride, alpha.Rect)
+		}
+
 		gray := image.NewGray(src.Bounds())
 		draw.Draw(gray, gray.Rect, src, gray.Rect.Min, draw.Src)
-		return drawImageGray(w, gray)
+		return drawASCII(w, gray.Pix, gray.Stride, gray.Rect)
 	}
+
+	// No optimization on the image format.  Use the interface heavy (slow) API,
+	// as the images are not likely to be very large.
 
 	buf := &bytes.Buffer{}
 
@@ -47,41 +51,39 @@ func DrawImage(w io.Writer, f *sgr.Formatter, src image.Image) error {
 
 			if y < rect.Max.Y-1 {
 				r2, g2, b2, _ := src.At(x, y+1).RGBA()
-				fmt.Fprint(buf,
-					f.Style(f.NewStyle(
-						sgr.FG24(uint8(r>>8), uint8(g>>8), uint8(b>>8)),
-						sgr.BG24(uint8(r2>>8), uint8(g2>>8), uint8(b2>>8))),
-						"\u2580"),
-				)
+				buf.Write(f.NewStyle(
+					sgr.FG24(uint8(r>>8), uint8(g>>8), uint8(b>>8)),
+					sgr.BG24(uint8(r2>>8), uint8(g2>>8), uint8(b2>>8)),
+				))
+				buf.WriteString("\u2580")
 			} else {
-				fmt.Fprint(buf,
-					f.Style(f.NewStyle(
-						sgr.FG24(uint8(r>>8), uint8(g>>8), uint8(b>>8)),
-						sgr.BG(sgr.Black)),
-						"\u2580"),
-				)
+				buf.Write(f.NewStyle(
+					sgr.FG24(uint8(r>>8), uint8(g>>8), uint8(b>>8)),
+					sgr.BG(sgr.Default),
+				))
+				buf.WriteString("\u2580")
 			}
 		}
 
-		buf.WriteByte('\n')
+		// Reset formatting and terminate the line.
+		buf.WriteString("\x1b[0m\n")
 	}
-
-	buf.WriteString("\x1b[0m")
 
 	_, err := buf.WriteTo(w)
 
 	return err
 }
 
-func drawImageAlpha(w io.Writer, src *image.Alpha) error {
+func drawASCII(w io.Writer, pix []byte, stride int, rect image.Rectangle) error {
 	const asciiArt = ".++#"
 
-	width, height := src.Rect.Dx(), src.Rect.Dy()
+	width, height := rect.Dx(), rect.Dy()
 	buf := make([]byte, 0, height*(width+1))
 
-	for y := src.Rect.Min.Y; y < src.Rect.Max.Y; y++ {
-		for x := src.Rect.Min.X; x < src.Rect.Max.X; x++ {
-			a := src.AlphaAt(x, y).A
+	for y := rect.Min.Y; y < rect.Max.Y; y++ {
+		for x := rect.Min.X; x < rect.Max.X; x++ {
+			pixoffset := (y-rect.Min.Y)*stride + (x-rect.Min.X)*1
+			a := pix[pixoffset]
 			buf = append(buf, asciiArt[a>>6])
 		}
 		buf = append(buf, '\n')

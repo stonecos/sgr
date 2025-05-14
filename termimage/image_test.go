@@ -82,9 +82,9 @@ func ExampleDrawImage() {
 	}
 
 	// Output:
-	// "\x1b[30;107m▀\x1b[0m\x1b[91;40m▀\x1b[0m\x1b[93;101m▀\x1b[0m\x1b[92;103m▀\x1b[0m\x1b[96;102m▀\x1b[0m\x1b[94;106m▀\x1b[0m\x1b[95;104m▀\x1b[0m\x1b[97;105m▀\x1b[0m"
-	// "\x1b[95;40m▀\x1b[0m\x1b[97;40m▀\x1b[0m\x1b[30;40m▀\x1b[0m\x1b[91;40m▀\x1b[0m\x1b[93;40m▀\x1b[0m\x1b[92;40m▀\x1b[0m\x1b[96;40m▀\x1b[0m\x1b[94;40m▀\x1b[0m"
-	// "\x1b[0m"
+	// "\x1b[30;107m▀\x1b[91;40m▀\x1b[93;101m▀\x1b[92;103m▀\x1b[96;102m▀\x1b[94;106m▀\x1b[95;104m▀\x1b[97;105m▀\x1b[0m"
+	// "\x1b[95;49m▀\x1b[97;49m▀\x1b[30;49m▀\x1b[91;49m▀\x1b[93;49m▀\x1b[92;49m▀\x1b[96;49m▀\x1b[94;49m▀\x1b[0m"
+	// ""
 }
 
 func ExampleDrawImage_mono() {
