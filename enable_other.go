@@ -6,6 +6,6 @@ import (
 	"os"
 )
 
-func enableTerminalProcessing(file *os.File) bool {
+func enableTerminalProcessing(*os.File) bool {
 	return true
 }
