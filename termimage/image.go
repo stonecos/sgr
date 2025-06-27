@@ -94,25 +94,6 @@ func drawASCII(w io.Writer, pix []byte, stride int, rect image.Rectangle) error 
 	return err
 }
 
-func drawImageGray(w io.Writer, src *image.Gray) error {
-	const asciiArt = ".++#"
-
-	width, height := src.Rect.Dx(), src.Rect.Dy()
-	buf := make([]byte, 0, height*(width+1))
-
-	for y := src.Rect.Min.Y; y < src.Rect.Max.Y; y++ {
-		for x := src.Rect.Min.X; x < src.Rect.Max.X; x++ {
-			a := src.GrayAt(x, y).Y
-			buf = append(buf, asciiArt[a>>6])
-		}
-		buf = append(buf, '\n')
-	}
-
-	_, err := w.Write(buf)
-
-	return err
-}
-
 func getSize(w io.Writer) int {
 	const defaultWidth = 255
 
