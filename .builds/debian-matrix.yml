@@ -2,24 +2,24 @@ image: debian/stable
 packages:
   - golang-go
 environment:
-  VERSION: 1.18 1.20.14 1.21.13 1.22.7 1.23.7 1.24.0
-  MATRIX: darwin/amd64 freebsd/amd64 linux/amd64 openbsd/amd64 windows/amd64
+  VERSION_MATRIX: 1.18 1.20.14 1.22.7 1.24.6 1.25.0
+  SYSTEM_MATRIX: darwin/amd64 freebsd/amd64 linux/amd64 openbsd/amd64 windows/amd64
 tasks:
   - install: |
-      for version in $VERSION; do
+      for version in $VERSION_MATRIX; do
         go install golang.org/dl/go${version}@latest
         ~/go/bin/go${version} download
       done
   - crossbuild: |
       cd sgr
-      for version in $VERSION; do
-      for dist in $MATRIX; do
+      for version in $VERSION_MATRIX; do
+      for dist in $SYSTEM_MATRIX; do
         echo ${version} ${dist}
         GOOS=${dist%/*} GOARCH=${dist#*/} ~/go/bin/go${version} build -v ./...
        done
       done
   - test: |
       cd sgr
-      for version in $VERSION; do
+      for version in $VERSION_VERSION; do
         ~/go/bin/go${version} test -v ./...
       done
