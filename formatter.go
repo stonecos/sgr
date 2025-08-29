@@ -233,6 +233,7 @@ type formatter struct {
 	args   []interface{}
 }
 
+//nolint:errcheck // All write to 'f' are memory backed, and won't return an error.
 func (s *formatter) Format(f fmt.State, v rune) {
 	// Check that the verb is supported.  Otherwise, print error message.
 	if v != 's' && v != 'v' {
@@ -242,12 +243,12 @@ func (s *formatter) Format(f fmt.State, v rune) {
 		return
 	}
 
-	_, _ = f.Write(s.prefix)
+	f.Write(s.prefix)
 	if _, ok := f.Width(); ok {
-		_, _ = io.WriteString(f, "%!(BADWIDTH)")
+		io.WriteString(f, "%!(BADWIDTH)")
 	} else if _, ok = f.Precision(); ok {
-		_, _ = io.WriteString(f, "%!(BADPREC)")
+		io.WriteString(f, "%!(BADPREC)")
 	}
-	_, _ = fmt.Fprintf(f, s.format, s.args...)
-	_, _ = f.Write(sgrReset)
+	fmt.Fprintf(f, s.format, s.args...)
+	f.Write(sgrReset)
 }

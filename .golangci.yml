@@ -1,22 +1,32 @@
+version: "2"
 linters:
   enable:
-    - ineffassign
-    - misspell
     - godot
-    - gci
-    - gofmt
     - gosec
     - govet
+    - ineffassign
     - lll
+    - misspell
     - revive
     - staticcheck
     - whitespace
-
-linters-settings:
-  revive:
+  settings:
+    gosec:
+      excludes:
+        - G104 # This check is redundant with errcheck.
+        - G115 # To many false positives.
+    revive:
+      rules:
+        - name: unused-parameter
+          disabled: true
+  exclusions:
+    generated: lax
     rules:
-      - name: unused-parameter
-        disabled: true
-  gosec:
-    excludes:
-      - G115
+      - path: examples/
+        linters:
+          - gosec
+          - errcheck
+formatters:
+  enable:
+    - gci
+    - gofmt

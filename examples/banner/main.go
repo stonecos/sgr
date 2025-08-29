@@ -28,7 +28,7 @@ func main() {
 
 	// The conversion with termtosvg requires that everything is flushed
 	// before the program ends.
-	os.Stdout.Sync()
+	_ = os.Stdout.Sync()
 }
 
 func colorize(f *sgr.Formatter, text string, clr1, clr2 sgr.Color) string {

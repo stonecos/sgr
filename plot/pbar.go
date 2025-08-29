@@ -34,6 +34,7 @@ type pbar struct {
 	style sgr.Style
 }
 
+//nolint:errcheck // All write to 'f' are memory backed, and won't return an error.
 func (pb *pbar) Format(f fmt.State, v rune) {
 	// Get the width for the bar from the format state.
 	// Apply a default if the user has not specified a width.

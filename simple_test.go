@@ -14,7 +14,7 @@ func BenchmarkFormatter_Bold_ansi(b *testing.B) {
 
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
-		fmt.Fprint(w, f.Bold("Hello, world!"))
+		_, _ = fmt.Fprint(w, f.Bold("Hello, world!"))
 	}
 }
 
@@ -24,7 +24,7 @@ func BenchmarkFormatter_Bold_width(b *testing.B) {
 
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
-		fmt.Fprintf(w, "%20s", f.Bold("Hello, world!"))
+		_, _ = fmt.Fprintf(w, "%20s", f.Bold("Hello, world!"))
 	}
 }
 
@@ -34,7 +34,7 @@ func BenchmarkFormatter_Bold_dumb(b *testing.B) {
 
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
-		fmt.Fprint(w, f.Bold("Hello, world!"))
+		_, _ = fmt.Fprint(w, f.Bold("Hello, world!"))
 	}
 }
 
@@ -43,7 +43,7 @@ func BenchmarkFormatter_Bold_none(b *testing.B) {
 
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
-		fmt.Fprint(w, "Hello, world!")
+		_, _ = fmt.Fprint(w, "Hello, world!")
 	}
 }
 

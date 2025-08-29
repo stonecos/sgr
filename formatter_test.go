@@ -21,7 +21,7 @@ func BenchmarkFormatter_Boldf_ansi(b *testing.B) {
 
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
-		fmt.Fprint(w, f.Boldf("Hello, %s!", "world"))
+		_, _ = fmt.Fprint(w, f.Boldf("Hello, %s!", "world"))
 	}
 }
 
@@ -31,7 +31,7 @@ func BenchmarkFormatter_Boldf_dumb(b *testing.B) {
 
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
-		fmt.Fprint(w, f.Boldf("Hello, %s!", "world"))
+		_, _ = fmt.Fprint(w, f.Boldf("Hello, %s!", "world"))
 	}
 }
 
@@ -40,7 +40,7 @@ func BenchmarkFormatter_Boldf_none(b *testing.B) {
 
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
-		fmt.Fprintf(w, "Hello, %s!", "world")
+		_, _ = fmt.Fprintf(w, "Hello, %s!", "world")
 	}
 }
 
@@ -51,7 +51,7 @@ func BenchmarkFormatter_Style_ansi(b *testing.B) {
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
 		myStyle := f.NewStyle(sgr.Bold, sgr.Blink, sgr.FG(sgr.Blue))
-		fmt.Fprintf(w, "Hello, %s\n", f.Style(myStyle, "world!"))
+		_, _ = fmt.Fprintf(w, "Hello, %s\n", f.Style(myStyle, "world!"))
 	}
 }
 
@@ -62,7 +62,7 @@ func BenchmarkFormatter_Style_dumb(b *testing.B) {
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
 		myStyle := f.NewStyle(sgr.Bold, sgr.Blink, sgr.FG(sgr.Blue))
-		fmt.Fprintf(w, "Hello, %s\n", f.Style(myStyle, "world!"))
+		_, _ = fmt.Fprintf(w, "Hello, %s\n", f.Style(myStyle, "world!"))
 	}
 }
 
@@ -71,7 +71,7 @@ func BenchmarkFormatter_Style_none(b *testing.B) {
 
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
-		fmt.Fprintf(w, "Hello, %s\n", "world!")
+		_, _ = fmt.Fprintf(w, "Hello, %s\n", "world!")
 	}
 }
 

@@ -116,6 +116,7 @@ func (s greenFormatter) Format(f fmt.State, v rune) {
 	)
 }
 
+//nolint:errcheck // All write to 'f' are memory backed, and won't return an error.
 func format(f fmt.State, v rune, sgr []byte, s string) {
 	// Check that the verb is supported.  Otherwise, print error message.
 	if v != 's' && v != 'v' {
@@ -136,19 +137,19 @@ func format(f fmt.State, v rune, sgr []byte, s string) {
 	// not return an error.
 	if width, ok := f.Width(); ok && len(s) < width {
 		if f.Flag('-') {
-			_, _ = f.Write(sgr)
-			_, _ = io.WriteString(f, s)
+			f.Write(sgr)
+			io.WriteString(f, s)
 			pad.WriteSpaces(f, width-len(s))
-			_, _ = f.Write(sgrReset)
+			f.Write(sgrReset)
 		} else {
-			_, _ = f.Write(sgr)
+			f.Write(sgr)
 			pad.WriteSpaces(f, width-len(s))
-			_, _ = io.WriteString(f, s)
-			_, _ = f.Write(sgrReset)
+			io.WriteString(f, s)
+			f.Write(sgrReset)
 		}
 	} else {
-		_, _ = f.Write(sgr)
-		_, _ = io.WriteString(f, s)
-		_, _ = f.Write(sgrReset)
+		f.Write(sgr)
+		io.WriteString(f, s)
+		f.Write(sgrReset)
 	}
 }
